@@ -494,4 +494,4 @@ function diffuser(sauf, msg) {
   for (const [i, j] of joueurs) if (i !== sauf && !j.socket.destroyed) j.socket.write(trame);
 }
 
-serveur.listen(PORT, '127.0.0.1', () => console.log(`Kart Renaudière : http://localhost:${PORT}/`));
+serveur.listen(PORT, '0.0.0.0', () => console.log(`Kart Renaudière : http://localhost:${PORT}/`));
