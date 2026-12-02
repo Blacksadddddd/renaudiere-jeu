@@ -174,13 +174,14 @@ serveur.on('upgrade', (req, socket) => {
       else if (msg.t === 'police-capture' && police && police.policiers.has(id) && police.voleurs.has(msg.a)
         && Date.now() >= police.depart) capturerVoleur(id, msg.a);
       // Fantôme du meilleur tour : la trajectoire du record, gardée dans prive/
+console.log('Message fantôme reçu du joueur', joueur.nom);
       else if (msg.t === 'fantome' && Number.isFinite(msg.temps) && msg.temps >= TEMPS_MIN && Array.isArray(msg.points)
         && msg.points.length > 10 && msg.points.length < 6000 && msg.points.every(p => Array.isArray(p) && p.length === 8 && p.every(Number.isFinite))
         && (!fantome || msg.temps < fantome.temps)) {
         fantome = { nom: joueur.nom, vehicule: joueur.vehicule, temps: msg.temps, points: msg.points };
         diffuser(null, { t: 'fantome', fantome });
         fs.mkdir(path.dirname(FICHIER_FANTOME), { recursive: true }, () => fs.writeFile(FICHIER_FANTOME, JSON.stringify(fantome), () => {}));
-        sauvegarderFantomeGitHub();
+sauvegarderFantomeGitHub();
       }
       // Fruits partagés (fruits.js) : le premier qui demande un fruit le mange ; il revient 25 s plus tard
       else if (msg.t === 'manger' && Number.isInteger(msg.i) && msg.i >= 0 && msg.i < 1000) {
