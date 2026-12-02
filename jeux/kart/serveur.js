@@ -180,7 +180,7 @@ serveur.on('upgrade', (req, socket) => {
         fantome = { nom: joueur.nom, vehicule: joueur.vehicule, temps: msg.temps, points: msg.points };
         diffuser(null, { t: 'fantome', fantome });
         fs.mkdir(path.dirname(FICHIER_FANTOME), { recursive: true }, () => fs.writeFile(FICHIER_FANTOME, JSON.stringify(fantome), () => {}));
-      }
+      sauvegarderFantomeGitHub();}
       // Fruits partagés (fruits.js) : le premier qui demande un fruit le mange ; il revient 25 s plus tard
       else if (msg.t === 'manger' && Number.isInteger(msg.i) && msg.i >= 0 && msg.i < 1000) {
         const reste = (fruits.get(msg.i) || 0) - Date.now();
