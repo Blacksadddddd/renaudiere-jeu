@@ -1,0 +1,145 @@
+{
+ "_lisez_moi": "Ifs (anciens buis) de l'allée des vaches. 'lidar_est'/'lidar_nord' : centre des points LiDAR HD 0,3-2,5 m au-dessus du sol (13 nov. 2026). 'est'/'nord' : position retenue = LiDAR rapproché de l'axe de 0,6 m de chaque côté (perpendiculairement à l'allée, cap -16°). Raison : les photos depuis le perron et depuis la lucarne nord, calées avec l'appareil à sa place, et la photo aérienne 2006-2010 donnent toutes des rangées ~1,2 m plus serrées que le LiDAR (écart de calage 9,2 -> 2,6 px) ; le partage égal garde l'allée dans l'axe de la porte. Incertitude sur la position latérale absolue des rangées : ~0,4 m. 'sol' = sol LiDAR au pied.",
+ "ifs": [
+  {
+   "cote": "est",
+   "rang": 1,
+   "est": -1.0,
+   "nord": 22.27,
+   "sol": 122.51,
+   "haut_lidar": 0.67,
+   "lidar_est": -0.42,
+   "lidar_nord": 22.44
+  },
+  {
+   "cote": "est",
+   "rang": 2,
+   "est": -2.58,
+   "nord": 27.75,
+   "sol": 122.88,
+   "haut_lidar": 0.75,
+   "lidar_est": -2.0,
+   "lidar_nord": 27.92
+  },
+  {
+   "cote": "est",
+   "rang": 3,
+   "est": -4.15,
+   "nord": 32.87,
+   "sol": 123.15,
+   "haut_lidar": 0.6,
+   "lidar_est": -3.57,
+   "lidar_nord": 33.04
+  },
+  {
+   "cote": "est",
+   "rang": 4,
+   "est": -5.63,
+   "nord": 38.24,
+   "sol": 123.53,
+   "haut_lidar": 0.82,
+   "lidar_est": -5.05,
+   "lidar_nord": 38.41
+  },
+  {
+   "cote": "est",
+   "rang": 5,
+   "est": -7.25,
+   "nord": 43.31,
+   "sol": 123.81,
+   "haut_lidar": 0.79,
+   "lidar_est": -6.67,
+   "lidar_nord": 43.48
+  },
+  {
+   "cote": "est",
+   "rang": 6,
+   "est": -8.83,
+   "nord": 48.69,
+   "sol": 124.21,
+   "haut_lidar": 0.84,
+   "lidar_est": -8.25,
+   "lidar_nord": 48.86
+  },
+  {
+   "cote": "est",
+   "rang": 7,
+   "est": -10.37,
+   "nord": 53.86,
+   "sol": 124.6,
+   "haut_lidar": 0.95,
+   "lidar_est": -9.79,
+   "lidar_nord": 54.03
+  },
+  {
+   "cote": "ouest",
+   "rang": 1,
+   "est": -6.02,
+   "nord": 21.55,
+   "sol": 122.62,
+   "haut_lidar": 0.85,
+   "lidar_est": -6.6,
+   "lidar_nord": 21.38
+  },
+  {
+   "cote": "ouest",
+   "rang": 2,
+   "est": -7.65,
+   "nord": 27.0,
+   "sol": 122.96,
+   "haut_lidar": 0.94,
+   "lidar_est": -8.23,
+   "lidar_nord": 26.83
+  },
+  {
+   "cote": "ouest",
+   "rang": 3,
+   "est": -9.13,
+   "nord": 32.15,
+   "sol": 123.25,
+   "haut_lidar": 0.67,
+   "lidar_est": -9.71,
+   "lidar_nord": 31.98
+  },
+  {
+   "cote": "ouest",
+   "rang": 4,
+   "est": -10.52,
+   "nord": 37.36,
+   "sol": 123.56,
+   "haut_lidar": 0.82,
+   "lidar_est": -11.1,
+   "lidar_nord": 37.19
+  },
+  {
+   "cote": "ouest",
+   "rang": 5,
+   "est": -11.97,
+   "nord": 42.61,
+   "sol": 124.03,
+   "haut_lidar": 0.74,
+   "lidar_est": -12.55,
+   "lidar_nord": 42.44
+  },
+  {
+   "cote": "ouest",
+   "rang": 6,
+   "est": -13.38,
+   "nord": 47.84,
+   "sol": 124.32,
+   "haut_lidar": 0.88,
+   "lidar_est": -13.96,
+   "lidar_nord": 47.67
+  },
+  {
+   "cote": "ouest",
+   "rang": 7,
+   "est": -14.9,
+   "nord": 53.25,
+   "sol": 124.72,
+   "haut_lidar": 1.03,
+   "lidar_est": -15.48,
+   "lidar_nord": 53.08
+  }
+ ]
+}

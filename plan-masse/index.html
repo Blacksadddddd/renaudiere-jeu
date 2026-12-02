@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan de masse – La Renaudière</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="site.js"></script>
+<style>
+  :root {
+    --fond: #f6f3ec; --texte: #2b2a27; --doux: #6b675e; --panneau: #fffdf8;
+    --bord: #d9d3c4; --accent: #8a3b1f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --fond: #1c1b19; --texte: #ece8df; --doux: #a8a397; --panneau: #262522;
+      --bord: #3d3a34; --accent: #e09a6f;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--fond); color: var(--texte);
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #carte { position: absolute; inset: 0; background: #e8e4d8; }
+  .panneau { background: var(--panneau); color: var(--texte); border: 1px solid var(--bord);
+    border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.15); padding: 10px 12px; }
+  #titre { position: absolute; top: 10px; left: 56px; z-index: 1000; max-width: calc(100% - 120px); }
+  #titre h1 { font-size: 16px; margin: 0; }
+  #titre p { margin: 2px 0 0; font-size: 12px; color: var(--doux); }
+  #couches { position: absolute; top: 10px; right: 10px; z-index: 1000; width: 230px; max-height: calc(100% - 90px); overflow: auto; }
+  #couches h2 { font-size: 13px; margin: 6px 0 4px; color: var(--doux); text-transform: uppercase; letter-spacing: .04em; }
+  #couches label { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; font-size: 14px; }
+  .pastille { width: 14px; height: 14px; border-radius: 3px; flex: none; border: 1px solid rgba(0,0,0,.3); }
+  #replier { display: none; }
+  @media (max-width: 640px) {
+    #titre { left: 10px; top: auto; bottom: 28px; max-width: calc(100% - 20px); }
+    #couches { width: 200px; }
+    #couches.ferme > :not(#replier) { display: none; }
+    #replier { display: block; width: 100%; padding: 6px; border: 0; border-radius: 6px;
+      background: var(--fond); color: var(--texte); font: inherit; font-weight: 600; }
+  }
+  .leaflet-popup-content { font-size: 14px; min-width: 200px; }
+  .leaflet-popup-content h3 { margin: 0 0 6px; font-size: 16px; }
+  .leaflet-popup-content table { border-collapse: collapse; }
+  .leaflet-popup-content td { padding: 1px 8px 1px 0; vertical-align: top; }
+  .leaflet-popup-content td:first-child { color: #777; }
+  .a-verifier { display: inline-block; margin-top: 6px; padding: 1px 6px; border-radius: 4px; background: #fbe9c6; color: #7a4b00; font-size: 12px; }
+  .etiquette { background: rgba(255,255,255,.85); border: 0; box-shadow: none; padding: 1px 5px;
+    font-weight: 600; font-size: 12px; color: #2b2a27; border-radius: 4px; }
+  .etiquette::before { display: none; }
+  .nord { font: 700 14px system-ui; text-align: center; color: #2b2a27; background: rgba(255,255,255,.9);
+    border-radius: 50%; width: 38px; height: 38px; line-height: 13px; padding-top: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+<div id="carte"></div>
+
+<div id="titre" class="panneau">
+  <h1>La Renaudière — plan de masse</h1>
+  <p>Version 1, générée à partir des données IGN et du cadastre. Cliquez sur un élément pour sa fiche.</p>
+</div>
+
+<div id="couches" class="panneau">
+  <button id="replier" type="button">Couches ▾</button>
+  <h2>Fond</h2>
+  <div id="fonds"></div>
+  <h2>Éléments</h2>
+  <div id="elements"></div>
+</div>
+
+<script>
+const SITE = window.SITE;
+const [O, S, E, N] = SITE.metadata.emprise;
+const emprise = [[S, O], [N, E]];
+
+const carte = L.map('carte', { zoomControl: true, attributionControl: true, maxZoom: 22 })
+  .fitBounds([[48.0588, -0.0064], [48.0611, -0.0036]]);
+
+// --- Fonds -------------------------------------------------------------------
+const DP = '../sources/donnees-publiques/';
+const ignTuiles = couche => L.tileLayer(
+  'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=' + couche +
+  '&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+  { maxNativeZoom: 19, maxZoom: 22, attribution: '© IGN – Licence Ouverte' });
+
+const fonds = {
+  'Photo aérienne IGN': L.layerGroup([ignTuiles('ORTHOIMAGERY.ORTHOPHOTOS'),
+                                      L.imageOverlay(DP + 'ortho-ign-actuelle-25cm.jpg', emprise)]),
+  'Photo 1950-1965': L.layerGroup([L.imageOverlay(DP + 'ortho-ign-1950-1965.jpg', emprise)]),
+  'Relief LiDAR (avec arbres)': L.layerGroup([L.imageOverlay(DP + 'lidar-hd-mns-ombrage.jpg', emprise)]),
+  'Relief LiDAR (sol nu)': L.layerGroup([L.imageOverlay(DP + 'lidar-hd-mnt-ombrage.jpg', emprise)]),
+  'Pelouses et allées (plan des sols)': L.layerGroup([L.imageOverlay(DP + 'ortho-ign-2006-2010.jpg', emprise), L.imageOverlay('sols-plan.png', emprise)]),
+  'Photo 2006-2010 (herbe verte)': L.layerGroup([L.imageOverlay(DP + 'ortho-ign-2006-2010.jpg', emprise)]),
+  'Photo infrarouge IGN': L.layerGroup([L.imageOverlay(DP + 'ortho-ign-infrarouge-25cm.jpg', emprise)]),
+  'Plan (fond clair)': L.layerGroup([]),
+};
+let fondActif = null;
+function choisirFond(nom) {
+  if (fondActif) carte.removeLayer(fondActif);
+  fondActif = fonds[nom]; fondActif.addTo(carte);
+  document.getElementById('carte').style.background = nom === 'Plan (fond clair)' ? '#f4f1e8' : '#e8e4d8';
+}
+const zf = document.getElementById('fonds');
+Object.keys(fonds).forEach((nom, i) => {
+  const l = document.createElement('label');
+  l.innerHTML = `<input type="radio" name="fond" ${i === 0 ? 'checked' : ''}> ${nom}`;
+  l.querySelector('input').onchange = () => choisirFond(nom);
+  zf.appendChild(l);
+});
+choisirFond('Photo aérienne IGN');
+
+// --- Éléments ----------------------------------------------------------------
+const STYLES = {
+  batiment:   { titre: 'Bâtiments du domaine', couleur: '#b5452a', defaut: true },
+  voisin:     { titre: 'Bâtiments voisins',    couleur: '#9a9a9a', defaut: true },
+  mur:        { titre: 'Murs',                 couleur: '#7a5230', defaut: true },
+  sol:        { titre: 'Pelouses, cours, plates-bandes', couleur: '#e3d3a8', defaut: true },
+  allee:      { titre: 'Allées (jardins)',     couleur: '#f0e2b6', defaut: true },
+  haie_taillee: { titre: 'Haies taillées',     couleur: '#2f6b2a', defaut: true },
+  if:         { titre: 'Ifs taillés',          couleur: '#1f4f1c', defaut: true },
+  eau:        { titre: 'Douve, étangs, piscine', couleur: '#3a7fc1', defaut: true },
+  chemin:     { titre: 'Chemins, routes',      couleur: '#d8b26e', defaut: true },
+  arbre:      { titre: 'Grands arbres (LiDAR)',couleur: '#3f7a35', defaut: true },
+  vegetation: { titre: 'Bois',                 couleur: '#6c9a4f', defaut: false },
+  haie:       { titre: 'Haies',                couleur: '#5b8f3e', defaut: false },
+  courbe:     { titre: 'Courbes de niveau',    couleur: '#a0622d', defaut: false },
+  parcelle:   { titre: 'Parcelles cadastrales',couleur: '#e6c619', defaut: false },
+  ruisseau:   { titre: 'Écoulements',          couleur: '#5aa0e0', defaut: false },
+};
+const groupes = {};
+Object.keys(STYLES).forEach(k => groupes[k] = L.layerGroup());
+
+const fmt = (v, u) => v == null ? '–' : (typeof v === 'number' ? v.toLocaleString('fr-FR') : v) + (u || '');
+function fiche(p) {
+  const lignes = [];
+  const ajoute = (t, v) => { if (v != null && v !== '' && v !== '–') lignes.push(`<tr><td>${t}</td><td>${v}</td></tr>`); };
+  ajoute('Parcelle', p.parcelle);
+  ajoute('Surface au sol', p.surface_m2 != null && p.couche !== 'parcelle' ? fmt(p.surface_m2, ' m²') : null);
+  ajoute('Surface', p.couche === 'parcelle' ? fmt(p.surface_m2, ' m²') : null);
+  ajoute('Usage', p.couche === 'parcelle' ? p.usage : null);
+  ajoute('Hauteur gouttière', p.hauteur_gouttiere != null ? fmt(p.hauteur_gouttiere, ' m') : null);
+  ajoute('Point le plus haut', p.hauteur_max_lidar != null ? fmt(p.hauteur_max_lidar, ' m') : null);
+  ajoute('Hauteur', p.hauteur != null ? fmt(p.hauteur, ' m') : null);
+  ajoute('Couronne', p.rayon_couronne != null ? '≈ ' + fmt(Math.round(p.rayon_couronne * 2), ' m de diamètre') : null);
+  ajoute('Altitude du sol', p.altitude_sol != null ? fmt(p.altitude_sol, ' m') : null);
+  ajoute('Altitude', p.altitude != null ? fmt(p.altitude, ' m') : null);
+  ajoute('Largeur', p.largeur_m != null ? fmt(p.largeur_m, ' m') : null);
+  ajoute('Revêtement', p.revetement);
+  ajoute('Type IGN', p.nature_bdtopo);
+  ajoute('Date estimée', p.date_estimee);
+  ajoute('Source', p.source);
+  const titre = p.nom || p.couche;
+  const doute = p.certitude && p.certitude !== 'sûr' ? `<div class="a-verifier">${p.certitude}</div>` : '';
+  return `<h3>${titre}</h3><table>${lignes.join('')}</table>${doute}`;
+}
+
+// une seule étiquette par nom, posée sur le plus grand bâtiment qui le porte
+const plusGrand = {};
+SITE.features.forEach(({ properties: p }) => {
+  if (p.couche === 'batiment' && p.domaine) plusGrand[p.nom] = Math.max(plusGrand[p.nom] || 0, p.surface_m2 || 0);
+});
+
+SITE.features.forEach(f => {
+  const p = f.properties;
+  let cle = p.couche;
+  if (cle === 'batiment' && !p.domaine) cle = 'voisin';
+  const st = STYLES[cle]; if (!st) return;
+  let calque;
+  if (cle === 'arbre' || cle === 'if') {
+    const [lon, lat] = f.geometry.coordinates;
+    calque = L.circle([lat, lon], { radius: p.rayon_couronne || 4, color: '#1d3d19', weight: 1,
+      fillColor: st.couleur, fillOpacity: cle === 'if' ? .9 : .45 });
+  } else if (cle === 'mur') {
+    calque = L.geoJSON(f, { style: { color: st.couleur, weight: 4, lineCap: 'square' } });
+  } else if (cle === 'allee') {
+    calque = L.geoJSON(f, { style: { color: st.couleur, weight: 4, opacity: .95 } });
+  } else if (cle === 'sol' || cle === 'haie_taillee') {
+    // un sol prend la couleur de son revêtement (zones tracées dans zones.html)
+    const teinte = cle === 'sol' ? ({ pelouse: '#7eb056', gravier: '#e0c98f', 'plate-bande': '#c0569b', potager: '#9a7440' }[p.revetement] || st.couleur) : st.couleur;
+    calque = L.geoJSON(f, { style: { color: cle === 'sol' ? '#a8956a' : '#1d3d19', weight: 1,
+      fillColor: teinte, fillOpacity: cle === 'sol' ? .55 : .85 } });
+  } else {
+    calque = L.geoJSON(f, { style: {
+      color: cle === 'courbe' ? st.couleur : (cle === 'parcelle' ? st.couleur : '#2b2a27'),
+      weight: cle === 'courbe' ? (p.maitresse ? 1.4 : .6) : cle === 'chemin' ? Math.max(2, (p.largeur_m || 3)) :
+              cle === 'parcelle' ? 1.5 : cle === 'haie' ? 3 : 1,
+      opacity: cle === 'courbe' ? .8 : 1,
+      dashArray: cle === 'parcelle' ? '5 4' : null,
+      fillColor: st.couleur,
+      fillOpacity: cle === 'parcelle' ? 0 : cle === 'vegetation' ? .3 : .75,
+    }});
+    if (cle === 'chemin' || cle === 'haie' || cle === 'ruisseau') calque.setStyle({ color: st.couleur });
+  }
+  if (cle !== 'courbe' || p.maitresse) calque.bindPopup(fiche(p));
+  if (cle === 'batiment' && p.nom && !p.nom.startsWith('Annexe') && p.surface_m2 === plusGrand[p.nom]) {
+    calque.bindTooltip(p.nom, { permanent: true, direction: 'center', className: 'etiquette' });
+  }
+  groupes[cle].addLayer(calque);
+});
+
+const ze = document.getElementById('elements');
+Object.entries(STYLES).forEach(([cle, st]) => {
+  const l = document.createElement('label');
+  l.innerHTML = `<input type="checkbox" ${st.defaut ? 'checked' : ''}>
+    <span class="pastille" style="background:${st.couleur}"></span> ${st.titre}`;
+  const box = l.querySelector('input');
+  box.onchange = () => { box.checked ? groupes[cle].addTo(carte) : carte.removeLayer(groupes[cle]); empiler(); };
+  if (st.defaut) groupes[cle].addTo(carte);
+  ze.appendChild(l);
+});
+// ordre d'empilement : les sols en dessous, les bâtiments et les murs au-dessus
+const ORDRE = ['parcelle', 'vegetation', 'courbe', 'sol', 'eau', 'ruisseau', 'chemin', 'allee', 'haie',
+               'haie_taillee', 'arbre', 'if', 'voisin', 'batiment', 'mur'];
+function empiler() {
+  ORDRE.forEach(k => { if (carte.hasLayer(groupes[k])) groupes[k].eachLayer(l => l.bringToFront && l.bringToFront()); });
+}
+empiler();
+
+// --- Échelle, nord, repli mobile ----------------------------------------------
+L.control.scale({ imperial: false, maxWidth: 160 }).addTo(carte);
+const Nord = L.Control.extend({ onAdd() { const d = L.DomUtil.create('div', 'nord'); d.innerHTML = '▲<br>N'; return d; } });
+new Nord({ position: 'bottomright' }).addTo(carte);
+const panneau = document.getElementById('couches');
+document.getElementById('replier').onclick = () => panneau.classList.toggle('ferme');
+if (window.innerWidth <= 640) panneau.classList.add('ferme');
+</script>
+</body>
+</html>

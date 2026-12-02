@@ -1,0 +1,37 @@
+{
+  "grille-elevation-sud": {
+    "elevation": 0,
+    "largeur": 1300,
+    "hauteur": 800,
+    "ppm": 50,
+    "alt0": 129.5
+  },
+  "grille-elevation-ouest": {
+    "elevation": 0,
+    "largeur": 1600,
+    "hauteur": 800,
+    "ppm": 50,
+    "alt0": 129.5
+  },
+  "grille-elevation-est": {
+    "elevation": 0,
+    "largeur": 1600,
+    "hauteur": 800,
+    "ppm": 50,
+    "alt0": 129.5
+  },
+  "grille-elevation-nord": {
+    "elevation": 0,
+    "largeur": 1200,
+    "hauteur": 800,
+    "ppm": 50,
+    "alt0": 129.5
+  },
+  "grille-elevation-portail": {
+    "elevation": 0,
+    "largeur": 700,
+    "hauteur": 500,
+    "ppm": 50,
+    "alt0": 129.5
+  }
+}

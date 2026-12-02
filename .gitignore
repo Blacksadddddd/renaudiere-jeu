@@ -1,0 +1,35 @@
+# Fichiers que git ne doit jamais envoyer sur GitHub
+
+# Fichiers temporaires de Windows et de macOS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Fichiers de verrouillage créés quand un document Office est ouvert
+~$*
+
+# Réglages personnels de Claude Code sur cet ordinateur
+.claude/settings.local.json
+
+# Dossier pour les fichiers qu'on veut garder seulement en local
+prive/
+
+# Nuages de points bruts volumineux
+*.ply
+
+# Le château et la Basse Cour exportés de Blender : regénérables, leur copie utile est chateau-glb.js
+maquette-3d/blender/chateau.glb
+maquette-3d/blender/basse-cour.glb
+
+# Cache Python créé quand un script est importé
+__pycache__/
+
+# Vues de contrôle rendues par les scripts Blender (régénérables)
+maquette-3d/vue-*.png
+
+# Rendus calés sur les photos (régénérables : outils/caler_photo.py)
+maquette-3d/elevations/photo-*.png
+maquette-3d/elevations/photo-*-cote-a-cote.jpg
+
+# Textures cuites par blender/chateau.py (intégrées au GLB, regénérables)
+maquette-3d/elevations/cuit_*.jpg

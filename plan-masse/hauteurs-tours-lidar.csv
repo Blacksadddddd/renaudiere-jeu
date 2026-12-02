@@ -1,0 +1,8 @@
+element,sommet_lidar_m,sommet_maquette_m,ecart_m,x_sommet,z_sommet,points,classes
+Corps de logis (faîtage),136.4,136.0,0.4,,,1816,1:488 3:2 4:10 5:291 6:1025
+Pavillon est,142.1,142.1,-0.0,13.8,-5.8,1031,1:467 6:564
+Tour octogonale,141.3,141.0,0.3,13.4,1.1,235,1:235
+Tour ronde nord-ouest,139.0,140.5,-1.5,-14.4,-3.1,231,3:1 4:53 5:177
+Tour ronde sud-ouest,138.6,139.5,-0.9,-13.3,5.4,252,3:4 4:43 5:205
+Tour d'escalier,139.4,137.5,1.9,0.8,4.9,132,1:110 5:22
+Tourelle de brique,138.9,138.8,0.1,4.2,2.4,106,1:106

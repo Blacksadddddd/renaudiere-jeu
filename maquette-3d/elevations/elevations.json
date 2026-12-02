@@ -1,0 +1,122 @@
+{
+ "elevation-nord": {
+  "ppm": 50,
+  "largeur": 2700,
+  "hauteur": 1500,
+  "cible": [
+   1.5,
+   0.5
+  ],
+  "alt0": 131.0,
+  "droite": [
+   -0.9862513926687675,
+   0.1652519000160557
+  ],
+  "elevation": 0
+ },
+ "elevation-sud": {
+  "ppm": 50,
+  "largeur": 2700,
+  "hauteur": 1500,
+  "cible": [
+   1.5,
+   0.5
+  ],
+  "alt0": 131.0,
+  "droite": [
+   0.9862513926687675,
+   -0.1652519000160557
+  ],
+  "elevation": 0
+ },
+ "elevation-est": {
+  "ppm": 50,
+  "largeur": 2700,
+  "hauteur": 1500,
+  "cible": [
+   1.5,
+   0.5
+  ],
+  "alt0": 131.0,
+  "droite": [
+   -0.1652519000160557,
+   -0.9862513926687675
+  ],
+  "elevation": 0
+ },
+ "elevation-ouest": {
+  "ppm": 50,
+  "largeur": 2700,
+  "hauteur": 1500,
+  "cible": [
+   1.5,
+   0.5
+  ],
+  "alt0": 131.0,
+  "droite": [
+   0.1652519000160557,
+   0.9862513926687675
+  ],
+  "elevation": 0
+ },
+ "axo-nord-est": {
+  "ppm": 50,
+  "largeur": 2700,
+  "hauteur": 1500,
+  "cible": [
+   1.5,
+   0.5
+  ],
+  "alt0": 131.0,
+  "droite": [
+   -0.7071067811865475,
+   -0.7071067811865475
+  ],
+  "elevation": 25
+ },
+ "axo-nord-ouest": {
+  "ppm": 50,
+  "largeur": 2700,
+  "hauteur": 1500,
+  "cible": [
+   1.5,
+   0.5
+  ],
+  "alt0": 131.0,
+  "droite": [
+   -0.7071067811865475,
+   0.7071067811865475
+  ],
+  "elevation": 25
+ },
+ "axo-sud-est": {
+  "ppm": 50,
+  "largeur": 2700,
+  "hauteur": 1500,
+  "cible": [
+   1.5,
+   0.5
+  ],
+  "alt0": 131.0,
+  "droite": [
+   0.7071067811865475,
+   -0.7071067811865475
+  ],
+  "elevation": 25
+ },
+ "axo-sud-ouest": {
+  "ppm": 50,
+  "largeur": 2700,
+  "hauteur": 1500,
+  "cible": [
+   1.5,
+   0.5
+  ],
+  "alt0": 131.0,
+  "droite": [
+   0.7071067811865475,
+   0.7071067811865475
+  ],
+  "elevation": 25
+ }
+}

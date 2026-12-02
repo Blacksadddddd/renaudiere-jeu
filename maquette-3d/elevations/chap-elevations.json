@@ -1,0 +1,30 @@
+{
+  "chap-elevation-portail": {
+    "elevation": 0,
+    "largeur": 600,
+    "hauteur": 875,
+    "ppm": 50,
+    "alt0": 128.5
+  },
+  "chap-elevation-abside": {
+    "elevation": 0,
+    "largeur": 600,
+    "hauteur": 875,
+    "ppm": 50,
+    "alt0": 128.5
+  },
+  "chap-elevation-cote-1": {
+    "elevation": 0,
+    "largeur": 800,
+    "hauteur": 875,
+    "ppm": 50,
+    "alt0": 128.5
+  },
+  "chap-elevation-cote-2": {
+    "elevation": 0,
+    "largeur": 800,
+    "hauteur": 875,
+    "ppm": 50,
+    "alt0": 128.5
+  }
+}

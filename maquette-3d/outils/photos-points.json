@@ -1,0 +1,2940 @@
+{
+ "_lisez_moi": "Points de calage des photos (outils/caler_photo.py). 'maquette' = (x, z, altitude) dans le repère de chateau.py (x est, z sud). 'px' = (colonne, ligne) dans la photo d'origine ; null = coordonnée non utilisée. Les points 'controle' ne servent pas au calcul : on compare seulement où la caméra calée les place. Sources des points 3D : LiDAR (sommets, cheminées), nuage du drone Route 72 (murs, bords de toit) ; relevés le 13 nov. 2026.",
+ "sud-lointain": {
+  "fichier": "sources/photos/chateau/2026-hugues-sud-lointain-prairie-gris.webp",
+  "depart": {
+   "C": [
+    3.0,
+    -60.0,
+    122.0
+   ],
+   "cible": [
+    3.0,
+    0.0,
+    130.0
+   ],
+   "f": 700
+  },
+  "points": [
+   {
+    "nom": "tour d'escalier, coin sud-ouest de la corniche",
+    "maquette": [
+     -1.762,
+     8.529,
+     133.65
+    ],
+    "px": [
+     431.7,
+     211.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour d'escalier, coin sud-est de la corniche",
+    "maquette": [
+     3.411,
+     7.66,
+     133.65
+    ],
+    "px": [
+     495.0,
+     211.7
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour d'escalier, arête sud-ouest (mi-hauteur)",
+    "maquette": [
+     -1.762,
+     8.529,
+     126.0
+    ],
+    "px": [
+     430.2,
+     null
+    ]
+   },
+   {
+    "nom": "tour d'escalier, arête sud-est (mi-hauteur)",
+    "maquette": [
+     3.411,
+     7.66,
+     126.0
+    ],
+    "px": [
+     496.6,
+     null
+    ]
+   },
+   {
+    "nom": "tour octogonale, pointe du toit (LiDAR)",
+    "maquette": [
+     12.27,
+     2.13,
+     140.0
+    ],
+    "px": [
+     615.0,
+     133.3
+    ]
+   },
+   {
+    "nom": "pavillon, angle sud-est du mur (mi-hauteur)",
+    "maquette": [
+     19.57,
+     -1.28,
+     126.0
+    ],
+    "px": [
+     708.0,
+     null
+    ]
+   },
+   {
+    "nom": "pavillon, bord du toit à l'angle sud-est",
+    "maquette": [
+     20.084,
+     -0.905,
+     132.5
+    ],
+    "px": [
+     null,
+     231.7
+    ]
+   },
+   {
+    "nom": "pavillon, faîtage bout ouest",
+    "maquette": [
+     12.481,
+     -4.676,
+     141.3
+    ],
+    "px": [
+     621.7,
+     141.7
+    ]
+   },
+   {
+    "nom": "pavillon, faîtage bout est",
+    "maquette": [
+     16.193,
+     -5.253,
+     141.3
+    ],
+    "px": [
+     661.7,
+     141.7
+    ],
+    "controle": true
+   },
+   {
+    "nom": "souche ouest sud, sommet (LiDAR)",
+    "maquette": [
+     -7.88,
+     1.95,
+     138.25
+    ],
+    "px": [
+     363.7,
+     164.0
+    ]
+   },
+   {
+    "nom": "souche de noue, sommet (LiDAR)",
+    "maquette": [
+     10.1,
+     -3.81,
+     138.28
+    ],
+    "px": [
+     590.8,
+     175.0
+    ]
+   },
+   {
+    "nom": "souche est du pavillon, sommet (LiDAR)",
+    "maquette": [
+     17.94,
+     -5.73,
+     139.87
+    ],
+    "px": [
+     685.8,
+     158.3
+    ]
+   },
+   {
+    "nom": "tour sud-ouest, pointe (photo/LiDAR)",
+    "maquette": [
+     -14.24,
+     6.56,
+     139.0
+    ],
+    "px": [
+     274.3,
+     141.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tourelle de brique, pointe",
+    "maquette": [
+     3.101,
+     3.362,
+     139.6
+    ],
+    "px": [
+     496.7,
+     142.3
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour d'escalier, faîtage bout ouest",
+    "maquette": [
+     -0.389,
+     5.933,
+     139.35
+    ],
+    "px": [
+     451.0,
+     137.7
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour d'escalier, faîtage bout est",
+    "maquette": [
+     1.266,
+     5.655,
+     139.35
+    ],
+    "px": [
+     471.7,
+     137.7
+    ],
+    "controle": true
+   },
+   {
+    "nom": "souche de la tour sud-ouest, sommet (LiDAR)",
+    "maquette": [
+     -12.3,
+     6.6,
+     136.3
+    ],
+    "px": [
+     297.0,
+     174.3
+    ],
+    "controle": true
+   }
+  ]
+ },
+ "nord-lointain": {
+  "fichier": "sources/photos/chateau/2026-hugues-nord-lointain-allee-printemps.webp",
+  "depart": {
+   "C": [
+    -5.0,
+    -75.0,
+    121.0
+   ],
+   "cible": [
+    -3.0,
+    -5.0,
+    130.0
+   ],
+   "f": 1500
+  },
+  "points": [
+   {
+    "nom": "porte nord, seuil au milieu",
+    "maquette": [
+     0.345,
+     -4.135,
+     122.95
+    ],
+    "px": [
+     847.5,
+     649.0
+    ]
+   },
+   {
+    "nom": "pavillon, bord du toit à l'angle nord-ouest",
+    "maquette": [
+     8.106,
+     -8.645,
+     132.6
+    ],
+    "px": [
+     665.0,
+     442.5
+    ]
+   },
+   {
+    "nom": "pavillon, faîtage bout ouest",
+    "maquette": [
+     12.481,
+     -4.676,
+     141.3
+    ],
+    "px": [
+     600.0,
+     262.5
+    ]
+   },
+   {
+    "nom": "pavillon, faîtage bout est",
+    "maquette": [
+     16.193,
+     -5.253,
+     141.3
+    ],
+    "px": [
+     530.0,
+     262.5
+    ],
+    "controle": true
+   },
+   {
+    "nom": "souche ouest nord, sommet (LiDAR)",
+    "maquette": [
+     -8.14,
+     -0.38,
+     138.32
+    ],
+    "px": [
+     1045.0,
+     325.0
+    ]
+   },
+   {
+    "nom": "souche du faîtage -1,1, sommet (LiDAR)",
+    "maquette": [
+     -1.06,
+     0.44,
+     138.26
+    ],
+    "px": [
+     905.0,
+     330.0
+    ]
+   },
+   {
+    "nom": "souche du faîtage 3,3, sommet (LiDAR)",
+    "maquette": [
+     3.31,
+     -0.44,
+     138.29
+    ],
+    "px": [
+     816.0,
+     327.5
+    ]
+   },
+   {
+    "nom": "souche de noue, sommet (LiDAR)",
+    "maquette": [
+     10.1,
+     -3.81,
+     138.28
+    ],
+    "px": [
+     658.5,
+     327.5
+    ]
+   },
+   {
+    "nom": "souche est du pavillon, sommet (LiDAR)",
+    "maquette": [
+     17.94,
+     -5.73,
+     139.87
+    ],
+    "px": [
+     485.0,
+     295.0
+    ],
+    "controle": true
+   }
+  ]
+ },
+ "sud-etang": {
+  "fichier": "sources/photos/chateau/2026-hugues-sud-etang-recadre-facade.webp",
+  "depart": {
+   "C": [
+    44.0,
+    -252.0,
+    103.0
+   ],
+   "cible": [
+    2.0,
+    0.0,
+    130.0
+   ],
+   "f": 9000,
+   "lieu": [
+    48.0,
+    -250.0,
+    15.0
+   ],
+   "_lieu": "quelques mètres au sud de l'étang du milieu (Hugues, 13 nov. 2026) ; plan-masse : étang du milieu E 24..79, N -244..-186"
+  },
+  "points": [
+   {
+    "nom": "tour d'escalier, arête sud-ouest (mi-hauteur)",
+    "maquette": [
+     -1.762,
+     8.529,
+     126.0
+    ],
+    "px": [
+     655.0,
+     null
+    ]
+   },
+   {
+    "nom": "tour d'escalier, arête sud-est (mi-hauteur)",
+    "maquette": [
+     3.411,
+     7.66,
+     126.0
+    ],
+    "px": [
+     840.0,
+     null
+    ]
+   },
+   {
+    "nom": "tour d'escalier, faîtage bout ouest (LiDAR)",
+    "maquette": [
+     -0.389,
+     5.933,
+     139.35
+    ],
+    "px": [
+     715.0,
+     137.5
+    ]
+   },
+   {
+    "nom": "tour d'escalier, faîtage bout est (LiDAR)",
+    "maquette": [
+     1.266,
+     5.655,
+     139.35
+    ],
+    "px": [
+     775.0,
+     137.5
+    ]
+   },
+   {
+    "nom": "tour octogonale, pointe du toit (LiDAR)",
+    "maquette": [
+     12.27,
+     2.13,
+     140.0
+    ],
+    "px": [
+     1185.0,
+     110.0
+    ]
+   },
+   {
+    "nom": "pavillon, angle sud-est du mur (mi-hauteur)",
+    "maquette": [
+     19.57,
+     -1.28,
+     126.0
+    ],
+    "px": [
+     1465.0,
+     null
+    ]
+   },
+   {
+    "nom": "pavillon, bord du toit à l'angle sud-est",
+    "maquette": [
+     20.084,
+     -0.905,
+     132.5
+    ],
+    "px": [
+     null,
+     400.0
+    ]
+   },
+   {
+    "nom": "pavillon, faîtage bout ouest",
+    "maquette": [
+     12.481,
+     -4.676,
+     141.3
+    ],
+    "px": [
+     1232.5,
+     106.0
+    ]
+   },
+   {
+    "nom": "souche ouest sud, sommet (LiDAR)",
+    "maquette": [
+     -7.88,
+     1.95,
+     138.25
+    ],
+    "px": [
+     480.0,
+     205.0
+    ]
+   },
+   {
+    "nom": "souche du faîtage 3,3, sommet (LiDAR)",
+    "maquette": [
+     3.31,
+     -0.44,
+     138.29
+    ],
+    "px": [
+     881.0,
+     205.0
+    ]
+   },
+   {
+    "nom": "souche de noue, sommet (LiDAR)",
+    "maquette": [
+     10.1,
+     -3.81,
+     138.28
+    ],
+    "px": [
+     1137.5,
+     217.5
+    ]
+   },
+   {
+    "nom": "tour d'escalier, coin sud-ouest de la corniche",
+    "maquette": [
+     -1.762,
+     8.529,
+     132.8
+    ],
+    "px": [
+     655.0,
+     365.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour d'escalier, coin sud-est de la corniche",
+    "maquette": [
+     3.411,
+     7.66,
+     132.8
+    ],
+    "px": [
+     840.0,
+     365.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "pavillon, faîtage bout est (maquette)",
+    "maquette": [
+     16.193,
+     -5.253,
+     141.3
+    ],
+    "px": [
+     1355.0,
+     106.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "souche est du pavillon, sommet (maquette)",
+    "maquette": [
+     17.94,
+     -5.73,
+     139.56
+    ],
+    "px": [
+     1425.0,
+     157.5
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tourelle de brique, pointe (maquette)",
+    "maquette": [
+     3.101,
+     3.362,
+     139.2
+    ],
+    "px": [
+     847.5,
+     147.5
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour sud-ouest, pointe",
+    "maquette": [
+     -14.24,
+     6.56,
+     139.0
+    ],
+    "px": [
+     220.0,
+     160.0
+    ],
+    "controle": true
+   }
+  ]
+ },
+ "nord-toit-basse-cour": {
+  "fichier": "sources/photos/chateau/2026-hugues-nord-depuis-toit-basse-cour.webp",
+  "depart": {
+   "C": [
+    1.9,
+    84.6,
+    131.2
+   ],
+   "cible": [
+    3.0,
+    0.0,
+    133.0
+   ],
+   "f": 1400,
+   "sol": false,
+   "lieu": [
+    1.9,
+    84.6,
+    6.0
+   ],
+   "_lieu": "sur le versant ouest du toit de la Basse Cour, quelques mètres au nord de la souche centrale (basse_cour.py : u ~17,5 m, v ~1,5 m)"
+  },
+  "points": [
+   {
+    "nom": "souche de noue, sommet (LiDAR)",
+    "maquette": [
+     10.1,
+     -3.81,
+     138.28
+    ],
+    "px": [
+     609.0,
+     318.5
+    ]
+   },
+   {
+    "nom": "souche du faîtage 3,3, sommet (LiDAR)",
+    "maquette": [
+     3.31,
+     -0.44,
+     138.29
+    ],
+    "px": [
+     736.0,
+     321.5
+    ]
+   },
+   {
+    "nom": "souche du faîtage -1,1, sommet (LiDAR)",
+    "maquette": [
+     -1.06,
+     0.44,
+     138.26
+    ],
+    "px": [
+     811.0,
+     323.5
+    ]
+   },
+   {
+    "nom": "lucarne nord, travée est (axe)",
+    "maquette": [
+     4.9125,
+     -4.9,
+     131.7
+    ],
+    "px": [
+     700.0,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, travée de la porte (axe)",
+    "maquette": [
+     0.345,
+     -4.135,
+     131.7
+    ],
+    "px": [
+     786.0,
+     null
+    ]
+   },
+   {
+    "nom": "faîtage du corps (au droit de la porte)",
+    "maquette": [
+     0.35,
+     -0.55,
+     136.35
+    ],
+    "px": [
+     null,
+     354.0
+    ]
+   },
+   {
+    "nom": "Basse Cour, base du mitron de la souche centrale",
+    "monde": [
+     4.638,
+     80.183,
+     133.0
+    ],
+    "px": [
+     405.0,
+     208.0
+    ]
+   },
+   {
+    "nom": "Basse Cour, angle nord-est du couronnement de la souche centrale",
+    "monde": [
+     4.984,
+     80.577,
+     133.0
+    ],
+    "px": [
+     282.0,
+     210.0
+    ]
+   },
+   {
+    "nom": "souche ouest nord, sommet (LiDAR, mitrons)",
+    "maquette": [
+     -8.14,
+     -0.38,
+     138.32
+    ],
+    "px": [
+     930.5,
+     325.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "fenêtre nord du 1er étage, travée est (haut)",
+    "maquette": [
+     4.9125,
+     -4.9,
+     129.85
+    ],
+    "px": [
+     701.0,
+     469.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "fenêtre nord du 1er étage, travée de la porte (haut)",
+    "maquette": [
+     0.345,
+     -4.135,
+     129.85
+    ],
+    "px": [
+     786.7,
+     469.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour nord-ouest, pointe",
+    "maquette": [
+     -15.65,
+     -1.89,
+     139.0
+    ],
+    "px": [
+     1067.5,
+     305.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour sud-ouest, pointe",
+    "maquette": [
+     -14.24,
+     6.56,
+     139.0
+    ],
+    "px": [
+     1015.0,
+     316.0
+    ],
+    "controle": true
+   }
+  ]
+ },
+ "groupe-ifs": {
+  "fichier": "sources/photos/chateau/2026-hugues-groupe-ifs-5e-rang-facade-nord.webp",
+  "depart": {
+   "C": [
+    -4.0,
+    38.0,
+    125.5
+   ],
+   "cible": [
+    2.0,
+    5.0,
+    128.0
+   ],
+   "f": 1000,
+   "_note": "position NON imposée : on la cherche, pour la comparer aux ifs (Hugues : 5e rangée, tout près de l'if est)",
+   "focale": [
+    1000.0,
+    7.0
+   ],
+   "_focale": "photo entière 4:3 d'un téléphone : focale ~930-1070 px pour 1260 px de large (LG G3 de 2016 : ~1067 ; téléphones récents grand-angle : ~920) ; sans elle, distance et focale se compensent"
+  },
+  "points": [
+   {
+    "nom": "lucarne nord du pavillon (axe)",
+    "maquette": [
+     14.558,
+     -9.194,
+     134.8
+    ],
+    "px": [
+     367.5,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, travée est (axe)",
+    "maquette": [
+     4.9125,
+     -4.9,
+     131.7
+    ],
+    "px": [
+     645.0,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, travée de la porte (axe)",
+    "maquette": [
+     0.345,
+     -4.135,
+     131.7
+    ],
+    "px": [
+     775.0,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, 3e travée (axe)",
+    "maquette": [
+     -6.0,
+     -3.072,
+     131.7
+    ],
+    "px": [
+     967.5,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, petite lucarne ouest (axe)",
+    "maquette": [
+     -11.9775,
+     -2.0801,
+     131.7
+    ],
+    "px": [
+     1155.0,
+     null
+    ]
+   },
+   {
+    "nom": "pavillon, bord du toit à l'angle nord-ouest",
+    "maquette": [
+     8.106,
+     -8.645,
+     132.6
+    ],
+    "px": [
+     542.5,
+     172.5
+    ]
+   },
+   {
+    "nom": "pavillon, bord du toit à l'angle nord-est",
+    "maquette": [
+     18.635,
+     -10.284,
+     132.6
+    ],
+    "px": [
+     277.5,
+     167.5
+    ]
+   },
+   {
+    "nom": "souche est du pavillon, sommet",
+    "maquette": [
+     17.94,
+     -5.73,
+     139.56
+    ],
+    "px": [
+     337.5,
+     7.5
+    ]
+   },
+   {
+    "nom": "souche de noue, sommet (LiDAR)",
+    "maquette": [
+     10.1,
+     -3.81,
+     138.28
+    ],
+    "px": [
+     546.0,
+     40.0
+    ]
+   },
+   {
+    "nom": "souche du faîtage 3,3, sommet (LiDAR)",
+    "maquette": [
+     3.31,
+     -0.44,
+     138.29
+    ],
+    "px": [
+     736.5,
+     37.5
+    ]
+   },
+   {
+    "nom": "souche du faîtage -1,1, sommet (LiDAR)",
+    "maquette": [
+     -1.06,
+     0.44,
+     138.26
+    ],
+    "px": [
+     852.5,
+     31.5
+    ]
+   },
+   {
+    "nom": "fenêtre nord du 1er étage, travée de la porte (haut du cadre)",
+    "maquette": [
+     0.345,
+     -4.135,
+     130.0
+    ],
+    "px": [
+     775.0,
+     243.5
+    ],
+    "controle": true
+   },
+   {
+    "nom": "fenêtre nord du 1er étage, 3e travée (haut du cadre)",
+    "maquette": [
+     -6.0,
+     -3.072,
+     130.0
+    ],
+    "px": [
+     967.5,
+     239.0
+    ],
+    "controle": true
+   }
+  ]
+ },
+ "ifs-perron": {
+  "fichier": "sources/photos/chateau/2026-hugues-ifs-nord-depuis-perron.webp",
+  "depart": {
+   "C": [
+    1.3,
+    6.5,
+    124.6
+   ],
+   "cible": [
+    -8.0,
+    40.0,
+    123.5
+   ],
+   "f": 1300,
+   "sol": false,
+   "lieu": [
+    1.35,
+    6.3,
+    1.0
+   ],
+   "_lieu": "en haut du perron de la porte nord (Hugues)",
+   "altitude": [
+    124.6,
+    0.3
+   ]
+  },
+  "points": [
+   {
+    "nom": "if ouest, rang 1, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -6.02,
+     21.55,
+     122.62
+    ],
+    "px": [
+     440,
+     700
+    ]
+   },
+   {
+    "nom": "if ouest, rang 2, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -7.65,
+     27.0,
+     122.96
+    ],
+    "px": [
+     519,
+     642.5
+    ]
+   },
+   {
+    "nom": "if ouest, rang 3, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -9.13,
+     32.15,
+     123.25
+    ],
+    "px": [
+     570,
+     605
+    ]
+   },
+   {
+    "nom": "if ouest, rang 4, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -10.52,
+     37.36,
+     123.56
+    ],
+    "px": [
+     605,
+     580
+    ]
+   },
+   {
+    "nom": "if ouest, rang 5, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -11.97,
+     42.61,
+     124.03
+    ],
+    "px": [
+     627.5,
+     561
+    ]
+   },
+   {
+    "nom": "if ouest, rang 6, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -13.38,
+     47.84,
+     124.32
+    ],
+    "px": [
+     645,
+     546
+    ]
+   },
+   {
+    "nom": "if ouest, rang 7, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -14.9,
+     53.25,
+     124.72
+    ],
+    "px": [
+     658.5,
+     535
+    ]
+   },
+   {
+    "nom": "if est, rang 1, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -1.0,
+     22.27,
+     122.51
+    ],
+    "px": [
+     940,
+     707.5
+    ]
+   },
+   {
+    "nom": "if est, rang 2, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -2.58,
+     27.75,
+     122.88
+    ],
+    "px": [
+     882.5,
+     640
+    ]
+   },
+   {
+    "nom": "if est, rang 3, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -4.15,
+     32.87,
+     123.15
+    ],
+    "px": [
+     845,
+     606
+    ]
+   },
+   {
+    "nom": "if est, rang 4, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -5.63,
+     38.24,
+     123.53
+    ],
+    "px": [
+     822.5,
+     580
+    ]
+   },
+   {
+    "nom": "if est, rang 5, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -7.25,
+     43.31,
+     123.81
+    ],
+    "px": [
+     807.5,
+     562.5
+    ]
+   },
+   {
+    "nom": "if est, rang 6, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -8.83,
+     48.69,
+     124.21
+    ],
+    "px": [
+     797.5,
+     547.5
+    ]
+   },
+   {
+    "nom": "if est, rang 7, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -10.37,
+     53.86,
+     124.6
+    ],
+    "px": [
+     791,
+     536
+    ]
+   },
+   {
+    "nom": "Basse Cour, mitrons de la souche sud (LiDAR 133,49 m)",
+    "monde": [
+     6.107,
+     67.87,
+     133.49
+    ],
+    "px": [
+     1280.0,
+     308.0
+    ]
+   },
+   {
+    "nom": "Basse Cour, couronnement de la souche centrale",
+    "monde": [
+     4.638,
+     80.183,
+     133.0
+    ],
+    "px": [
+     1224.3,
+     355.0
+    ],
+    "controle": true
+   }
+  ]
+ },
+ "ifs-lucarne": {
+  "fichier": "sources/photos/chateau/2026-hugues-ifs-nord-depuis-lucarne.webp",
+  "depart": {
+   "C": [
+    1.4,
+    5.4,
+    131.9
+   ],
+   "cible": [
+    -8.0,
+    40.0,
+    123.5
+   ],
+   "f": 1000,
+   "sol": false,
+   "lieu": [
+    1.4,
+    5.6,
+    0.7
+   ],
+   "_lieu": "à la lucarne nord de la travée de la porte (Hugues ; l'allée part dans l'axe de la porte)",
+   "altitude": [
+    132.2,
+    0.4
+   ]
+  },
+  "points": [
+   {
+    "nom": "if ouest, rang 1, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -6.02,
+     21.55,
+     122.62
+    ],
+    "px": [
+     585,
+     642.5
+    ]
+   },
+   {
+    "nom": "if ouest, rang 2, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -7.65,
+     27.0,
+     122.96
+    ],
+    "px": [
+     612.5,
+     527.5
+    ]
+   },
+   {
+    "nom": "if ouest, rang 3, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -9.13,
+     32.15,
+     123.25
+    ],
+    "px": [
+     635,
+     451
+    ]
+   },
+   {
+    "nom": "if ouest, rang 4, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -10.52,
+     37.36,
+     123.56
+    ],
+    "px": [
+     649,
+     395
+    ]
+   },
+   {
+    "nom": "if ouest, rang 5, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -11.97,
+     42.61,
+     124.03
+    ],
+    "px": [
+     662.5,
+     353.5
+    ]
+   },
+   {
+    "nom": "if ouest, rang 6, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -13.38,
+     47.84,
+     124.32
+    ],
+    "px": [
+     670,
+     322.5
+    ]
+   },
+   {
+    "nom": "if ouest, rang 7, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -14.9,
+     53.25,
+     124.72
+    ],
+    "px": [
+     676.5,
+     296
+    ]
+   },
+   {
+    "nom": "if est, rang 1, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -1.0,
+     22.27,
+     122.51
+    ],
+    "px": [
+     851,
+     667.5
+    ]
+   },
+   {
+    "nom": "if est, rang 2, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -2.58,
+     27.75,
+     122.88
+    ],
+    "px": [
+     824,
+     536
+    ]
+   },
+   {
+    "nom": "if est, rang 3, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -4.15,
+     32.87,
+     123.15
+    ],
+    "px": [
+     804,
+     455
+    ]
+   },
+   {
+    "nom": "if est, rang 4, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -5.63,
+     38.24,
+     123.53
+    ],
+    "px": [
+     792.5,
+     397.5
+    ]
+   },
+   {
+    "nom": "if est, rang 5, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -7.25,
+     43.31,
+     123.81
+    ],
+    "px": [
+     782.5,
+     357.5
+    ]
+   },
+   {
+    "nom": "if est, rang 6, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -8.83,
+     48.69,
+     124.21
+    ],
+    "px": [
+     774,
+     324
+    ]
+   },
+   {
+    "nom": "if est, rang 7, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -10.37,
+     53.86,
+     124.6
+    ],
+    "px": [
+     770,
+     299
+    ]
+   },
+   {
+    "nom": "Basse Cour, mitrons de la souche sud (LiDAR 133,49 m)",
+    "monde": [
+     6.107,
+     67.87,
+     133.49
+    ],
+    "px": [
+     1126.0,
+     106.0
+    ]
+   },
+   {
+    "nom": "Basse Cour, couronnement de la souche centrale",
+    "monde": [
+     4.638,
+     80.183,
+     133.0
+    ],
+    "px": [
+     1084.5,
+     116.25
+    ],
+    "controle": true
+   }
+  ]
+ },
+ "nord-face": {
+  "fichier": "sources/photos/chateau/2026-hugues-nord-face-printemps.webp",
+  "depart": {
+   "C": [
+    -14.0,
+    62.0,
+    126.6
+   ],
+   "cible": [
+    0.0,
+    5.0,
+    128.0
+   ],
+   "f": 1300,
+   "_note": "photo de Hugues depuis la place Saint-Pierre, axe de l'allée ; ifs NON utilisés (jeunes ifs plantés vers 2025, le LiDAR a vu les anciens buis) ; focale libre (le faîtage du pavillon donne ~1500 px, pas 1000)"
+  },
+  "points": [
+   {
+    "nom": "pavillon, faîtage bout ouest",
+    "maquette": [
+     12.481,
+     -4.676,
+     141.3
+    ],
+    "px": [
+     345.0,
+     106.0
+    ]
+   },
+   {
+    "nom": "pavillon, faîtage bout est",
+    "maquette": [
+     16.193,
+     -5.253,
+     141.3
+    ],
+    "px": [
+     263.0,
+     106.0
+    ]
+   },
+   {
+    "nom": "souche de noue, sommet (LiDAR)",
+    "maquette": [
+     10.1,
+     -3.81,
+     138.28
+    ],
+    "px": [
+     415.0,
+     189.5
+    ]
+   },
+   {
+    "nom": "souche du faîtage 3,3, sommet (LiDAR)",
+    "maquette": [
+     3.31,
+     -0.44,
+     138.29
+    ],
+    "px": [
+     605.5,
+     194.5
+    ]
+   },
+   {
+    "nom": "souche du faîtage -1,1, sommet (LiDAR)",
+    "maquette": [
+     -1.06,
+     0.44,
+     138.26
+    ],
+    "px": [
+     713.0,
+     193.0
+    ]
+   },
+   {
+    "nom": "tour d'escalier, faîtage bout ouest (LiDAR)",
+    "maquette": [
+     -0.389,
+     5.933,
+     139.35
+    ],
+    "px": [
+     728.5,
+     188.0
+    ]
+   },
+   {
+    "nom": "tour d'escalier, faîtage bout est (LiDAR)",
+    "maquette": [
+     1.266,
+     5.655,
+     139.35
+    ],
+    "px": [
+     690.0,
+     188.0
+    ]
+   },
+   {
+    "nom": "lucarne nord, travée est (axe)",
+    "maquette": [
+     4.9125,
+     -4.9,
+     131.7
+    ],
+    "px": [
+     518.5,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, travée de la porte (axe)",
+    "maquette": [
+     0.345,
+     -4.135,
+     131.7
+    ],
+    "px": [
+     641.7,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, 3e travée (axe)",
+    "maquette": [
+     -6.0,
+     -3.072,
+     131.7
+    ],
+    "px": [
+     810.4,
+     null
+    ]
+   },
+   {
+    "nom": "pavillon, colonne nord (axe)",
+    "maquette": [
+     14.558,
+     -9.194,
+     128.0
+    ],
+    "px": [
+     248.0,
+     null
+    ]
+   },
+   {
+    "nom": "borne est de l'entrée de l'allée",
+    "monde": [
+     -1.75,
+     21.75,
+     122.6
+    ],
+    "px": [
+     590.0,
+     623.0
+    ]
+   },
+   {
+    "nom": "borne ouest de l'entrée de l'allée",
+    "monde": [
+     -5.0,
+     21.1,
+     122.6
+    ],
+    "px": [
+     709.0,
+     623.0
+    ]
+   },
+   {
+    "nom": "tour octogonale, pointe du toit (LiDAR)",
+    "maquette": [
+     12.27,
+     2.13,
+     140.0
+    ],
+    "px": [
+     427.0,
+     162.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tourelle de brique, pointe",
+    "maquette": [
+     3.101,
+     3.362,
+     139.2
+    ],
+    "px": [
+     637.0,
+     180.5
+    ],
+    "controle": true
+   },
+   {
+    "nom": "porte nord, seuil au milieu",
+    "maquette": [
+     0.345,
+     -4.135,
+     122.95
+    ],
+    "px": [
+     641.7,
+     581.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "porte nord, haut du vitrage (arc surbaissé)",
+    "maquette": [
+     0.345,
+     -4.135,
+     126.06
+    ],
+    "px": [
+     641.7,
+     495.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "bord du toit du corps, au droit de la travée est",
+    "maquette": [
+     4.9125,
+     -4.9,
+     130.4
+    ],
+    "px": [
+     560.0,
+     380.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "fenêtre 1er étage, travée est, haut (129,85)",
+    "maquette": [
+     4.9125,
+     -4.9,
+     129.85
+    ],
+    "px": [
+     518.5,
+     398.8
+    ],
+    "controle": true
+   },
+   {
+    "nom": "fenêtre 1er étage, travée est, appui (127,43)",
+    "maquette": [
+     4.9125,
+     -4.9,
+     127.43
+    ],
+    "px": [
+     518.5,
+     458.5
+    ],
+    "controle": true
+   },
+   {
+    "nom": "lucarne, travée est, haut de baie (132,63)",
+    "maquette": [
+     4.9125,
+     -4.9,
+     132.63
+    ],
+    "px": [
+     518.5,
+     321.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "lucarne, travée est, bas de baie (130,82)",
+    "maquette": [
+     4.9125,
+     -4.9,
+     130.82
+    ],
+    "px": [
+     518.5,
+     369.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "fenêtre RDC, travée est, haut (126,25)",
+    "maquette": [
+     4.9125,
+     -4.9,
+     126.25
+    ],
+    "px": [
+     518.5,
+     488.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "fenêtre RDC, travée est, appui (123.45)",
+    "maquette": [
+     4.9125,
+     -4.9,
+     123.45
+    ],
+    "px": [
+     518.5,
+     559.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "fenêtre 1er étage, travée de la porte, haut (129,85)",
+    "maquette": [
+     0.345,
+     -4.135,
+     129.85
+    ],
+    "px": [
+     641.7,
+     399.6
+    ],
+    "controle": true
+   },
+   {
+    "nom": "fenêtre 1er étage, travée de la porte, appui (127,43)",
+    "maquette": [
+     0.345,
+     -4.135,
+     127.43
+    ],
+    "px": [
+     641.7,
+     459.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "lucarne, travée de la porte, haut de baie (132,63)",
+    "maquette": [
+     0.345,
+     -4.135,
+     132.63
+    ],
+    "px": [
+     641.7,
+     321.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "lucarne, travée de la porte, bas de baie (130,82)",
+    "maquette": [
+     0.345,
+     -4.135,
+     130.82
+    ],
+    "px": [
+     641.7,
+     367.5
+    ],
+    "controle": true
+   },
+   {
+    "nom": "fenêtre 1er étage, 3e travée, haut (129,85)",
+    "maquette": [
+     -6.0,
+     -3.072,
+     129.85
+    ],
+    "px": [
+     810.4,
+     399.6
+    ],
+    "controle": true
+   },
+   {
+    "nom": "fenêtre 1er étage, 3e travée, appui (127,43)",
+    "maquette": [
+     -6.0,
+     -3.072,
+     127.43
+    ],
+    "px": [
+     810.4,
+     460.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "lucarne, 3e travée, haut de baie (132,63)",
+    "maquette": [
+     -6.0,
+     -3.072,
+     132.63
+    ],
+    "px": [
+     810.4,
+     321.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "lucarne, 3e travée, bas de baie (130,82)",
+    "maquette": [
+     -6.0,
+     -3.072,
+     130.82
+    ],
+    "px": [
+     810.4,
+     369.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "fenêtre RDC, 3e travée, haut (126,25)",
+    "maquette": [
+     -6.0,
+     -3.072,
+     126.25
+    ],
+    "px": [
+     810.4,
+     493.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "fenêtre RDC, 3e travée, appui (123.85)",
+    "maquette": [
+     -6.0,
+     -3.072,
+     123.85
+    ],
+    "px": [
+     810.4,
+     557.0
+    ],
+    "controle": true
+   }
+  ]
+ },
+ "nord-recul-buis": {
+  "fichier": "sources/photos/chateau/2026-gmaps-nord-recul-allee-buis.webp",
+  "depart": {
+   "C": [
+    -12.0,
+    50.0,
+    126.0
+   ],
+   "cible": [
+    0.0,
+    5.0,
+    128.0
+   ],
+   "f": 900,
+   "sol": false,
+   "_note": "Google Maps (panorama recadré), anciens buis : focale libre, hauteur d'appareil libre ; buis = positions retenues (rapprochées de 0,6 m) ; le gros buis coupé au premier plan est le rang 7 (hypothèse rang 5 rejetée : 1er plan à 100 px)"
+  },
+  "points": [
+   {
+    "nom": "pavillon, faîtage bout ouest",
+    "maquette": [
+     12.481,
+     -4.676,
+     141.3
+    ],
+    "px": [
+     456.0,
+     67.4
+    ]
+   },
+   {
+    "nom": "pavillon, faîtage bout est",
+    "maquette": [
+     16.193,
+     -5.253,
+     141.3
+    ],
+    "px": [
+     404.0,
+     67.4
+    ]
+   },
+   {
+    "nom": "souche de noue, sommet (LiDAR)",
+    "maquette": [
+     10.1,
+     -3.81,
+     138.28
+    ],
+    "px": [
+     501.7,
+     118.3
+    ]
+   },
+   {
+    "nom": "souche du faîtage 3,3, sommet (LiDAR)",
+    "maquette": [
+     3.31,
+     -0.44,
+     138.29
+    ],
+    "px": [
+     615.7,
+     120.4
+    ]
+   },
+   {
+    "nom": "souche du faîtage -1,1, sommet (LiDAR)",
+    "maquette": [
+     -1.06,
+     0.44,
+     138.26
+    ],
+    "px": [
+     680.0,
+     120.4
+    ]
+   },
+   {
+    "nom": "souche ouest nord, sommet (LiDAR)",
+    "maquette": [
+     -8.14,
+     -0.38,
+     138.32
+    ],
+    "px": [
+     783.5,
+     114.3
+    ]
+   },
+   {
+    "nom": "tour d'escalier, faîtage bout ouest (LiDAR)",
+    "maquette": [
+     -0.389,
+     5.933,
+     139.35
+    ],
+    "px": [
+     688.7,
+     121.7
+    ]
+   },
+   {
+    "nom": "tour d'escalier, faîtage bout est (LiDAR)",
+    "maquette": [
+     1.266,
+     5.655,
+     139.35
+    ],
+    "px": [
+     664.8,
+     121.7
+    ]
+   },
+   {
+    "nom": "lucarne nord, travée est (axe)",
+    "maquette": [
+     4.9125,
+     -4.9,
+     131.7
+    ],
+    "px": [
+     563.9,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, travée de la porte (axe)",
+    "maquette": [
+     0.345,
+     -4.135,
+     131.7
+    ],
+    "px": [
+     638.7,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, 3e travée (axe)",
+    "maquette": [
+     -6.0,
+     -3.072,
+     131.7
+    ],
+    "px": [
+     740.0,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, petite lucarne ouest (axe)",
+    "maquette": [
+     -11.9775,
+     -2.0801,
+     131.7
+    ],
+    "px": [
+     834.3,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord du pavillon (axe)",
+    "maquette": [
+     14.558,
+     -9.194,
+     134.8
+    ],
+    "px": [
+     393.9,
+     null
+    ]
+   },
+   {
+    "nom": "porte nord, seuil au milieu",
+    "maquette": [
+     0.345,
+     -4.135,
+     122.95
+    ],
+    "px": [
+     639.0,
+     352.5
+    ],
+    "controle": true
+   },
+   {
+    "nom": "souche est du pavillon, sommet",
+    "maquette": [
+     17.94,
+     -5.73,
+     139.56
+    ],
+    "px": [
+     372.2,
+     92.2
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour octogonale, pointe du toit (LiDAR)",
+    "maquette": [
+     12.27,
+     2.13,
+     140.0
+    ],
+    "px": [
+     508.0,
+     104.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tourelle de brique, pointe",
+    "maquette": [
+     3.101,
+     3.362,
+     139.2
+    ],
+    "px": [
+     635.2,
+     116.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "buis est, rang 6, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -8.83,
+     48.69,
+     124.21
+    ],
+    "px": [
+     450.0,
+     482.5
+    ]
+   },
+   {
+    "nom": "buis est, rang 5, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -7.25,
+     43.31,
+     123.81
+    ],
+    "px": [
+     517.5,
+     437.5
+    ]
+   },
+   {
+    "nom": "buis ouest, rang 6, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -13.38,
+     47.84,
+     124.32
+    ],
+    "px": [
+     870.0,
+     485.0
+    ]
+   },
+   {
+    "nom": "buis ouest, rang 5, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -11.97,
+     42.61,
+     124.03
+    ],
+    "px": [
+     782.5,
+     430.0
+    ]
+   },
+   {
+    "nom": "buis ouest, rang 4, pied (LiDAR rapproché de 0,6 m)",
+    "monde": [
+     -10.52,
+     37.36,
+     123.56
+    ],
+    "px": [
+     740.0,
+     405.0
+    ]
+   },
+   {
+    "nom": "buis est rang 7 (gros, 1er plan)",
+    "monde": [
+     -10.37,
+     53.86,
+     124.6
+    ],
+    "px": [
+     200.0,
+     null
+    ],
+    "controle": true
+   },
+   {
+    "nom": "buis ouest rang 7 (gros, 1er plan)",
+    "monde": [
+     -14.9,
+     53.25,
+     124.72
+    ],
+    "px": [
+     1170.0,
+     null
+    ],
+    "controle": true
+   }
+  ]
+ },
+ "sud-escalier": {
+  "fichier": "sources/photos/chateau/2026-hugues-sud-escalier-tourelle-octogonale.webp",
+  "depart": {
+   "C": [
+    10.0,
+    -22.0,
+    123.5
+   ],
+   "cible": [
+    2.0,
+    5.0,
+    132.0
+   ],
+   "f": 710,
+   "focale": [
+    710.0,
+    10.0
+   ],
+   "_note": "photo entière de téléphone (portrait 709 x 945), en contre-plongée depuis le sud-est ; appareil à 1,6 m"
+  },
+  "points": [
+   {
+    "nom": "tour d'escalier, faîtage bout ouest (LiDAR)",
+    "maquette": [
+     -0.389,
+     5.933,
+     139.35
+    ],
+    "px": [
+     186.7,
+     121.0
+    ]
+   },
+   {
+    "nom": "tour d'escalier, faîtage bout est (LiDAR)",
+    "maquette": [
+     1.266,
+     5.655,
+     139.35
+    ],
+    "px": [
+     236.7,
+     121.0
+    ]
+   },
+   {
+    "nom": "tour octogonale, pointe du toit (LiDAR)",
+    "maquette": [
+     12.27,
+     2.13,
+     140.0
+    ],
+    "px": [
+     572.0,
+     103.0
+    ]
+   },
+   {
+    "nom": "souche ouest sud, sommet (LiDAR)",
+    "maquette": [
+     -7.88,
+     1.95,
+     138.25
+    ],
+    "px": [
+     66.0,
+     244.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour d'escalier, arête sud-est au pied (sol LiDAR 120,1)",
+    "maquette": [
+     3.411,
+     7.66,
+     120.1
+    ],
+    "px": [
+     220.0,
+     715.0
+    ]
+   },
+   {
+    "nom": "tourelle de brique, pointe",
+    "maquette": [
+     3.101,
+     3.362,
+     139.2
+    ],
+    "px": [
+     305.0,
+     151.7
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour d'escalier, arête sud-est à la corniche",
+    "maquette": [
+     3.411,
+     7.66,
+     132.6
+    ],
+    "px": [
+     258.0,
+     238.0
+    ]
+   },
+   {
+    "nom": "tour d'escalier, arête sud-ouest à la corniche",
+    "maquette": [
+     -1.762,
+     8.529,
+     132.6
+    ],
+    "px": [
+     77.0,
+     239.5
+    ]
+   }
+  ]
+ },
+ "nord-milieu-2020": {
+  "fichier": "sources/photos/chateau/2026-gmaps-2020-nord-milieu-allee-buis.webp",
+  "depart": {
+   "C": [
+    -8.0,
+    35.0,
+    125.0
+   ],
+   "cible": [
+    -3.0,
+    3.0,
+    128.0
+   ],
+   "f": 800,
+   "sol": false,
+   "_note": "Google Maps, sept. 2020, milieu de l'allée : focale et hauteur d'appareil libres"
+  },
+  "points": [
+   {
+    "nom": "souche de noue, sommet (LiDAR)",
+    "maquette": [
+     10.1,
+     -3.81,
+     138.28
+    ],
+    "px": [
+     318.0,
+     117.5
+    ]
+   },
+   {
+    "nom": "souche du faîtage 3,3, sommet (LiDAR)",
+    "maquette": [
+     3.31,
+     -0.44,
+     138.29
+    ],
+    "px": [
+     527.5,
+     131.9
+    ]
+   },
+   {
+    "nom": "souche du faîtage -1,1, sommet (LiDAR)",
+    "maquette": [
+     -1.06,
+     0.44,
+     138.26
+    ],
+    "px": [
+     643.0,
+     136.0
+    ]
+   },
+   {
+    "nom": "souche ouest nord, sommet (LiDAR)",
+    "maquette": [
+     -8.14,
+     -0.38,
+     138.32
+    ],
+    "px": [
+     826.0,
+     130.0
+    ]
+   },
+   {
+    "nom": "tour d'escalier, faîtage bout ouest (LiDAR)",
+    "maquette": [
+     -0.389,
+     5.933,
+     139.35
+    ],
+    "px": [
+     653.75,
+     147.5
+    ]
+   },
+   {
+    "nom": "tour d'escalier, faîtage bout est (LiDAR)",
+    "maquette": [
+     1.266,
+     5.655,
+     139.35
+    ],
+    "px": [
+     615.0,
+     147.5
+    ]
+   },
+   {
+    "nom": "tour nord-ouest, pointe (photo/LiDAR)",
+    "maquette": [
+     -15.65,
+     -1.89,
+     139.0
+    ],
+    "px": [
+     1032.5,
+     86.0
+    ]
+   },
+   {
+    "nom": "lucarne nord, travée est (axe)",
+    "maquette": [
+     4.9125,
+     -4.9,
+     131.7
+    ],
+    "px": [
+     428.0,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, travée de la porte (axe)",
+    "maquette": [
+     0.345,
+     -4.135,
+     131.7
+    ],
+    "px": [
+     568.0,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, 3e travée (axe)",
+    "maquette": [
+     -6.0,
+     -3.072,
+     131.7
+    ],
+    "px": [
+     750.0,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, petite lucarne ouest (axe)",
+    "maquette": [
+     -11.9775,
+     -2.0801,
+     131.7
+    ],
+    "px": [
+     918.0,
+     null
+    ]
+   },
+   {
+    "nom": "borne est de l'entrée de l'allée",
+    "monde": [
+     -1.75,
+     21.75,
+     122.6
+    ],
+    "px": [
+     514.0,
+     607.5
+    ]
+   },
+   {
+    "nom": "borne ouest de l'entrée de l'allée",
+    "monde": [
+     -5.0,
+     21.1,
+     122.6
+    ],
+    "px": [
+     655.0,
+     603.0
+    ]
+   },
+   {
+    "nom": "tourelle de brique, pointe",
+    "maquette": [
+     3.101,
+     3.362,
+     139.2
+    ],
+    "px": [
+     561.9,
+     133.75
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour sud-ouest, pointe",
+    "maquette": [
+     -14.24,
+     6.56,
+     139.0
+    ],
+    "px": [
+     971.0,
+     150.6
+    ],
+    "controle": true
+   }
+  ]
+ },
+ "nord-ouest-2023": {
+  "fichier": "sources/photos/chateau/2026-gmaps-2023-nord-ouest-enfilade-tour-ronde.webp",
+  "depart": {
+   "C": [
+    -30.0,
+    20.0,
+    124.0
+   ],
+   "cible": [
+    0.0,
+    0.0,
+    130.0
+   ],
+   "f": 900,
+   "_note": "photo d'un visiteur sur Google Maps (sept. 2023), recadrée : focale libre ; appareil à la main"
+  },
+  "points": [
+   {
+    "nom": "pavillon, faîtage bout ouest",
+    "maquette": [
+     12.481,
+     -4.676,
+     141.3
+    ],
+    "px": [
+     681.7,
+     223.3
+    ]
+   },
+   {
+    "nom": "lucarne nord, travée est (axe)",
+    "maquette": [
+     4.9125,
+     -4.9,
+     131.7
+    ],
+    "px": [
+     688.0,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, travée de la porte (axe)",
+    "maquette": [
+     0.345,
+     -4.135,
+     131.7
+    ],
+    "px": [
+     740.0,
+     null
+    ]
+   },
+   {
+    "nom": "lucarne nord, 3e travée (axe)",
+    "maquette": [
+     -6.0,
+     -3.072,
+     131.7
+    ],
+    "px": [
+     831.7,
+     null
+    ]
+   },
+   {
+    "nom": "porte nord, haut du vitrage",
+    "maquette": [
+     0.345,
+     -4.135,
+     126.06
+    ],
+    "px": [
+     745.5,
+     613.6
+    ]
+   },
+   {
+    "nom": "fenêtre 1er étage, 3e travée, haut",
+    "maquette": [
+     -6.0,
+     -3.072,
+     129.85
+    ],
+    "px": [
+     841.0,
+     445.5
+    ]
+   },
+   {
+    "nom": "fenêtre RDC, 3e travée, haut",
+    "maquette": [
+     -6.0,
+     -3.072,
+     126.25
+    ],
+    "px": [
+     843.0,
+     595.5
+    ]
+   },
+   {
+    "nom": "fenêtre 1er étage, travée de la porte, haut",
+    "maquette": [
+     0.345,
+     -4.135,
+     129.85
+    ],
+    "px": [
+     738.0,
+     477.0
+    ]
+   },
+   {
+    "nom": "tour NO, baie nord du 1er étage, haut",
+    "maquette": [
+     -16.02,
+     -4.352,
+     129.475
+    ],
+    "px": [
+     947.0,
+     400.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour NO, baie ouest du 2e étage, haut",
+    "maquette": [
+     -18.109,
+     -2.283,
+     132.675
+    ],
+    "px": [
+     1140.0,
+     205.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour NO, baie ouest du 1er étage, haut",
+    "maquette": [
+     -18.109,
+     -2.283,
+     129.475
+    ],
+    "px": [
+     1150.0,
+     380.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "pignon ouest, souche, sommet (LiDAR 137,2 m)",
+    "maquette": [
+     -13.95,
+     1.95,
+     137.2
+    ],
+    "px": [
+     1205.0,
+     45.0
+    ]
+   },
+   {
+    "nom": "façade ouest, axe des baies (milieu entre les tours)",
+    "maquette": [
+     -14.945,
+     2.34,
+     128.35
+    ],
+    "px": [
+     1237.0,
+     null
+    ]
+   }
+  ]
+ },
+ "ouest-contre-plongee": {
+  "fichier": "sources/photos/chateau/2026-gmaps-tours-ouest-contre-plongee.webp",
+  "depart": {
+   "C": [
+    -25.0,
+    -10.0,
+    122.0
+   ],
+   "cible": [
+    -10.0,
+    3.0,
+    132.0
+   ],
+   "f": 600,
+   "_note": "Google Maps, vue du sud-ouest en contre-plongée : focale et hauteur libres"
+  },
+  "points": [
+   {
+    "nom": "tour nord-ouest, pointe (LiDAR 139,0)",
+    "maquette": [
+     -15.65,
+     -1.89,
+     139.0
+    ],
+    "px": [
+     131.0,
+     126.0
+    ]
+   },
+   {
+    "nom": "tour d'escalier, faîtage bout ouest (LiDAR)",
+    "maquette": [
+     -0.389,
+     5.933,
+     139.35
+    ],
+    "px": [
+     590.0,
+     200.0
+    ]
+   },
+   {
+    "nom": "tour d'escalier, faîtage bout est (LiDAR)",
+    "maquette": [
+     1.266,
+     5.655,
+     139.35
+    ],
+    "px": [
+     605.0,
+     202.0
+    ]
+   },
+   {
+    "nom": "tour d'escalier, bord du toit, coin nord-ouest",
+    "maquette": [
+     -2.7649365387261766,
+     3.764671270455995,
+     132.8
+    ],
+    "px": [
+     520.0,
+     345.0
+    ]
+   },
+   {
+    "nom": "tour d'escalier, bord du toit, coin sud-ouest",
+    "maquette": [
+     -1.9264438103197412,
+     8.758770817667953,
+     132.8
+    ],
+    "px": [
+     660.0,
+     313.0
+    ]
+   },
+   {
+    "nom": "angle rentrant tour d'escalier / façade sud, au sol",
+    "maquette": [
+     -2.25,
+     4.14,
+     120.36
+    ],
+    "px": [
+     556.0,
+     688.0
+    ]
+   },
+   {
+    "nom": "souche sur le cône de la tour sud-ouest, sommet (LiDAR ~136,3)",
+    "maquette": [
+     -12.3,
+     6.6,
+     136.3
+    ],
+    "px": [
+     473.0,
+     265.0
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour NO, baie ouest du 1er étage, axe",
+    "maquette": [
+     -18.109,
+     -2.283,
+     128.45
+    ],
+    "px": [
+     51.0,
+     null
+    ],
+    "controle": true
+   },
+   {
+    "nom": "tour NO, baie ouest du 2e étage, axe",
+    "maquette": [
+     -18.109,
+     -2.283,
+     131.85
+    ],
+    "px": [
+     59.0,
+     null
+    ],
+    "controle": true
+   }
+  ]
+ },
+ "sud-prairie": {
+  "fichier": "sources/photos/chateau/chateau-sud-depuis-prairie.jpg",
+  "depart": {
+   "C": [
+    3.0,
+    -90.0,
+    120.0
+   ],
+   "cible": [
+    2.0,
+    3.0,
+    132.0
+   ],
+   "f": 3000,
+   "_note": "photo lointaine du sud (prairie), toits nets sur le ciel : sert aux pentes des toits des tours (Hugues, 13 nov. 2026)"
+  },
+  "points": [
+   {
+    "nom": "tour d'escalier, faîtage bout ouest (LiDAR)",
+    "maquette": [
+     -0.389,
+     5.933,
+     139.35
+    ],
+    "px": [
+     1197.0,
+     653.0
+    ]
+   },
+   {
+    "nom": "tour d'escalier, faîtage bout est (LiDAR)",
+    "maquette": [
+     1.266,
+     5.655,
+     139.35
+    ],
+    "px": [
+     1266.0,
+     653.0
+    ]
+   },
+   {
+    "nom": "tour d'escalier, arête sud-ouest (mi-hauteur)",
+    "maquette": [
+     -1.762,
+     8.529,
+     126.0
+    ],
+    "px": [
+     1153.0,
+     null
+    ]
+   },
+   {
+    "nom": "tour d'escalier, arête sud-est (mi-hauteur)",
+    "maquette": [
+     3.411,
+     7.66,
+     126.0
+    ],
+    "px": [
+     1342.0,
+     null
+    ]
+   },
+   {
+    "nom": "tour d'escalier, bord du toit, coin sud-ouest",
+    "maquette": [
+     -1.926,
+     8.759,
+     132.8
+    ],
+    "px": [
+     1160.0,
+     800.0
+    ]
+   },
+   {
+    "nom": "tour d'escalier, bord du toit, coin sud-est",
+    "maquette": [
+     3.641,
+     7.824,
+     132.8
+    ],
+    "px": [
+     1320.0,
+     797.0
+    ]
+   },
+   {
+    "nom": "souche sur le cône de la tour sud-ouest, sommet (LiDAR ~136,3)",
+    "maquette": [
+     -12.3,
+     6.6,
+     136.3
+    ],
+    "px": [
+     876.0,
+     722.0
+    ]
+   },
+   {
+    "nom": "tour sud-ouest, pointe (LiDAR/photos 139,0)",
+    "maquette": [
+     -14.24,
+     6.56,
+     139.0
+    ],
+    "px": [
+     822.0,
+     662.0
+    ]
+   },
+   {
+    "nom": "tour octogonale, pointe du toit (LiDAR)",
+    "maquette": [
+     12.27,
+     2.13,
+     140.0
+    ],
+    "px": [
+     1497.0,
+     672.0
+    ]
+   },
+   {
+    "nom": "tourelle de brique, pointe",
+    "maquette": [
+     3.101,
+     3.362,
+     139.2
+    ],
+    "px": [
+     1279.0,
+     688.0
+    ],
+    "controle": true
+   }
+  ]
+ }
+}

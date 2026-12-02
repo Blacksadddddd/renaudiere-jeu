@@ -1,0 +1,30 @@
+{
+  "bc-elevation-ouest": {
+    "elevation": 0,
+    "largeur": 2300,
+    "hauteur": 900,
+    "ppm": 50,
+    "alt0": 128.5
+  },
+  "bc-elevation-est": {
+    "elevation": 0,
+    "largeur": 2300,
+    "hauteur": 900,
+    "ppm": 50,
+    "alt0": 128.5
+  },
+  "bc-elevation-sud": {
+    "elevation": 0,
+    "largeur": 1400,
+    "hauteur": 900,
+    "ppm": 50,
+    "alt0": 128.5
+  },
+  "bc-elevation-nord": {
+    "elevation": 0,
+    "largeur": 1400,
+    "hauteur": 900,
+    "ppm": 50,
+    "alt0": 128.5
+  }
+}
