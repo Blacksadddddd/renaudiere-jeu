@@ -446,6 +446,49 @@ function finirPolice(camp) {
 // Fantôme du meilleur tour (fantome.js) : { nom, vehicule, temps, points: [[t, x, y, z, qx, qy, qz, qw], …] }
 const FICHIER_FANTOME = path.join(RACINE, 'prive', 'kart-fantome.json');
 let fantome = null;
+const URL_FANTOME_GITHUB = 'https://api.github.com/repos/Blacksadddddd/renaudiere-jeu/contents/jeux/kart/fantome-record.json';
+
+async function chargerFantomeGitHub() {
+  if (!process.env.GITHUB_TOKEN) return;
+  try {
+    const r = await fetch(URL_FANTOME_GITHUB, {
+      headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' }
+    });
+    if (!r.ok) return;
+    const f = await r.json();
+    fantome = JSON.parse(Buffer.from(f.content, 'base64').toString('utf8'));
+    console.log('Fantôme rechargé depuis GitHub');
+  } catch (e) {
+    console.error('Erreur chargement fantôme GitHub:', e.message);
+  }
+}
+
+async function sauvegarderFantomeGitHub() {
+  if (!process.env.GITHUB_TOKEN) return;
+  try {
+    const h = { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' };
+    const ancien = await fetch(URL_FANTOME_GITHUB, { headers: h });
+    let sha;
+    if (ancien.ok) sha = (await ancien.json()).sha;
+
+    const contenu = Buffer.from(JSON.stringify(fantome)).toString('base64');
+    const r = await fetch(URL_FANTOME_GITHUB, {
+      method: 'PUT',
+      headers: { ...h, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: 'Sauvegarde du fantôme du record',
+        content: contenu,
+        ...(sha ? { sha } : {})
+      })
+    });
+    if (!r.ok) throw new Error(await r.text());
+    console.log('Fantôme sauvegardé sur GitHub');
+  } catch (e) {
+    console.error('Erreur sauvegarde fantôme GitHub:', e.message);
+  }
+}
+
+chargerFantomeGitHub();
 try { fantome = JSON.parse(fs.readFileSync(FICHIER_FANTOME, 'utf8')); } catch {}
 
 // Meilleurs tours : gardés dans prive/ (non publié par git, jamais servi aux joueurs)
