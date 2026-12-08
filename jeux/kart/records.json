@@ -16,5 +16,11 @@
     "vehicule": "tracteur-ford",
     "temps": 35.8,
     "date": "2026-12-08"
+  },
+  {
+    "nom": "Pilote 4",
+    "vehicule": "tracteur-ford",
+    "temps": 42,
+    "date": "2026-12-08"
   }
 ]
