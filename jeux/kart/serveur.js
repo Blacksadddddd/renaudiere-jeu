@@ -182,7 +182,7 @@ serveur.on('upgrade', (req, socket) => {
         fantome = { nom: joueur.nom, vehicule: joueur.vehicule, temps: msg.temps, points: msg.points };
         diffuser(null, { t: 'fantome', fantome });
         fs.mkdir(path.dirname(FICHIER_FANTOME), { recursive: true }, () => fs.writeFile(FICHIER_FANTOME, JSON.stringify(fantome), () => {}));
-sauvegarderFantomeGitHub();
+sauvegarderGitHub('jeux/kart/fantome-record.json', fantome, 'Sauvegarder le fantôme du record');
       }
       // Fruits partagés (fruits.js) : le premier qui demande un fruit le mange ; il revient 25 s plus tard
       else if (msg.t === 'manger' && Number.isInteger(msg.i) && msg.i >= 0 && msg.i < 1000) {
@@ -446,73 +446,105 @@ function finirPolice(camp) {
   police = null;
 }
 
-// Fantôme du meilleur tour (fantome.js) : { nom, vehicule, temps, points: [[t, x, y, z, qx, qy, qz, qw], …] }
-const FICHIER_FANTOME = path.join(RACINE, 'prive', 'kart-fantome.json');
-let fantome = null;
-const URL_FANTOME_GITHUB = 'https://api.github.com/repos/Blacksadddddd/renaudiere-jeu/contents/jeux/kart/fantome-record.json';
 
-async function chargerFantomeGitHub() {
-  if (!process.env.GITHUB_TOKEN) return;
-  try {
-    const r = await fetch(URL_FANTOME_GITHUB, {
-      headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' }
-    });
-    if (!r.ok) return;
-    const f = await r.json();
-    fantome = JSON.parse(Buffer.from(f.content, 'base64').toString('utf8'));
-    console.log('Fantôme rechargé depuis GitHub');
-  } catch (e) {
-    console.error('Erreur chargement fantôme GitHub:', e.message);
-  }
+// --- Sauvegarde permanente sur GitHub -----------------------------------------
+
+const URL_GITHUB = 'https://api.github.com/repos/Blacksadddddd/renaudiere-jeu/contents/';
+const FICHIER_FANTOME = path.join(RACINE, 'prive', 'kart-fantome.json');
+const FICHIER_RECORDS = path.join(RACINE, 'prive', 'kart-records.json');
+
+let fantome = null;
+let records = [];
+
+// Les écritures sont mises en file pour éviter les conflits de versions GitHub.
+let fileQueue = Promise.resolve();
+
+function entetesGitHub() {
+  return {
+    Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
 }
 
-async function sauvegarderFantomeGitHub() {
-  if (!process.env.GITHUB_TOKEN) return;
-  try {
-    const h = { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' };
-    const ancien = await fetch(URL_FANTOME_GITHUB, { headers: h });
-    let sha;
-    if (ancien.ok) sha = (await ancien.json()).sha;
+async function lireGitHub(fichier) {
+  const r = await fetch(URL_GITHUB + fichier, { headers: entetesGitHub() });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`Lecture ${fichier} : ${r.status} ${await r.text()}`);
+  const f = await r.json();
+  return JSON.parse(Buffer.from(f.content, 'base64').toString('utf8'));
+}
 
-    const contenu = Buffer.from(JSON.stringify(fantome)).toString('base64');
-    const r = await fetch(URL_FANTOME_GITHUB, {
+function sauvegarderGitHub(fichier, donnees, message) {
+  if (!process.env.GITHUB_TOKEN) {
+    console.error('GITHUB_TOKEN absent : sauvegarde GitHub impossible');
+    return Promise.resolve();
+  }
+
+  const operation = fileQueue.then(async () => {
+    const url = URL_GITHUB + fichier;
+    const ancien = await fetch(url, { headers: entetesGitHub() });
+    let sha;
+
+    if (ancien.ok) {
+      sha = (await ancien.json()).sha;
+    } else if (ancien.status !== 404) {
+      throw new Error(`Lecture avant sauvegarde : ${ancien.status} ${await ancien.text()}`);
+    }
+
+    const r = await fetch(url, {
       method: 'PUT',
-      headers: { ...h, 'Content-Type': 'application/json' },
+      headers: { ...entetesGitHub(), 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        message: 'Sauvegarde du fantôme du record',
-        content: contenu,
+        message,
+        content: Buffer.from(JSON.stringify(donnees, null, 2)).toString('base64'),
         ...(sha ? { sha } : {})
       })
     });
-    if (!r.ok) throw new Error(await r.text());
-    console.log('Fantôme sauvegardé sur GitHub');
-  } catch (e) {
-    console.error('Erreur sauvegarde fantôme GitHub:', e.message);
+
+    if (!r.ok) throw new Error(`${fichier} : ${r.status} ${await r.text()}`);
+    console.log(`Sauvegarde GitHub réussie : ${fichier}`);
+  });
+
+  fileQueue = operation.catch(e => console.error('Erreur sauvegarde GitHub :', e.message));
+  return operation;
+}
+
+// Rechargement AVANT d'accepter les connexions des joueurs.
+async function chargerDonneesGitHub() {
+  if (!process.env.GITHUB_TOKEN) {
+    console.error('ATTENTION : GITHUB_TOKEN absent sur Render');
   }
+
+  try {
+    if (process.env.GITHUB_TOKEN) {
+      const distant = await lireGitHub('jeux/kart/fantome-record.json');
+      if (distant) fantome = distant;
+    }
+  } catch (e) {
+    console.error('Erreur chargement fantôme GitHub :', e.message);
+  }
+
+  if (!fantome) {
+    try { fantome = JSON.parse(fs.readFileSync(FICHIER_FANTOME, 'utf8')); } catch {}
+  }
+
+  try {
+    if (process.env.GITHUB_TOKEN) {
+      const distant = await lireGitHub('jeux/kart/records.json');
+      if (distant) records = distant;
+    }
+  } catch (e) {
+    console.error('Erreur chargement records GitHub :', e.message);
+  }
+
+  if (!records.length) {
+    try { records = JSON.parse(fs.readFileSync(FICHIER_RECORDS, 'utf8')); } catch {}
+  }
+
+  console.log(`Données chargées : ${records.length} records, fantôme ${fantome ? 'présent' : 'absent'}`);
 }
 
-chargerFantomeGitHub();
-try { fantome = JSON.parse(fs.readFileSync(FICHIER_FANTOME, 'utf8')); } catch {}
-
-// Meilleurs tours : gardés dans prive/ (non publié par git, jamais servi aux joueurs)
-const FICHIER_RECORDS = path.join(RACINE, 'prive', 'kart-records.json');
-let records = [];
-try { records = JSON.parse(fs.readFileSync(FICHIER_RECORDS, 'utf8')); } catch {}
-// Chaque temps garde l'engin avec lequel il a été fait (Hugues, 19 nov.)
-function noterTour(nom, vehicule, temps) {
-  if (!(temps >= TEMPS_MIN && temps < 3600)) return;
-  // Un seul temps par pilote : son meilleur
-  const ancien = records.find(r => r.nom === nom);
-  if (ancien && ancien.temps <= temps) return;
-  records = records.filter(r => r.nom !== nom);
-  records.push({ nom, vehicule, temps: Math.round(temps * 100) / 100, date: new Date().toISOString().slice(0, 10) });
-  records.sort((a, b) => a.temps - b.temps);
-  records = records.slice(0, 20);
-  if (!records.some(r => r.nom === nom)) return;
-  diffuser(null, { t: 'records', records });
-  fs.mkdir(path.dirname(FICHIER_RECORDS), { recursive: true }, () =>
-    fs.writeFile(FICHIER_RECORDS, JSON.stringify(records, null, 1), () => {}));
-}
 
 function lireTrame(b) {
   if (b.length < 2) return null;
