@@ -1,5 +1,11 @@
 [
   {
+    "nom": "Pilote 3",
+    "vehicule": "tracteur-ford",
+    "temps": 33.5,
+    "date": "2026-12-08"
+  },
+  {
     "nom": "Pilote 2",
     "vehicule": "tracteur-ford",
     "temps": 33.86,
