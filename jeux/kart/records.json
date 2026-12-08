@@ -1,14 +1,14 @@
 [
   {
-    "nom": "Pilote 1",
+    "nom": "Pilote 2",
     "vehicule": "tracteur-ford",
-    "temps": 35.8,
+    "temps": 33.86,
     "date": "2026-12-08"
   },
   {
-    "nom": "Pilote 2",
+    "nom": "Pilote 1",
     "vehicule": "tracteur-ford",
-    "temps": 40.78,
+    "temps": 35.8,
     "date": "2026-12-08"
   }
 ]
