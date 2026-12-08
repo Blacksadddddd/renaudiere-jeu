@@ -43,7 +43,7 @@ export class Reseau {
   }
 
   connecter() {
-    const url = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws';
+    const url = 'wss://renaudiere-multiplayer.onrender.com/ws';
     const ws = this.ws = new WebSocket(url);
     ws.onopen = () => { this.connecte = true; this.envoyer({ t: 'nom', nom: this.nom }); if (this.vehiculeChoisi) this.envoyer({ t: 'vehicule', v: this.vehicule }); this.surChangement(); };
     ws.onmessage = ev => this.recevoir(JSON.parse(ev.data));
