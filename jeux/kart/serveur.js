@@ -214,6 +214,7 @@ sauvegarderGitHub('jeux/kart/fantome-record.json', fantome, 'Sauvegarder le fant
         // Les retardataires ont encore 60 s pour finir
         if (course.arrivees.length === 1) course.minuteur = setTimeout(finirCourse, 60000);
         verifierFinCourse();
+        console.log('TOUR REÇU :', joueur.nom, msg.temps);
       } else if (msg.t === 'tour') noterTour(joueur.nom, joueur.vehicule, Number(msg.temps));
       else if (msg.t === 'banane' && typeof msg.id === 'string' && msg.id.length <= 24 && Number.isFinite(msg.x) && Number.isFinite(msg.z)) {
         const b = { id: msg.id, x: msg.x, z: msg.z, par: id };
@@ -545,6 +546,33 @@ async function chargerDonneesGitHub() {
   console.log(`Données chargées : ${records.length} records, fantôme ${fantome ? 'présent' : 'absent'}`);
 }
 
+function noterTour(nom, vehicule, temps) {
+  if (!(temps >= TEMPS_MIN && temps < 3600)) return;
+
+  const ancien = records.find(r => r.nom === nom);
+  if (ancien && ancien.temps <= temps) return;
+
+  records = records.filter(r => r.nom !== nom);
+  records.push({
+    nom,
+    vehicule,
+    temps: Math.round(temps * 100) / 100,
+    date: new Date().toISOString().slice(0, 10)
+  });
+
+  records.sort((a, b) => a.temps - b.temps);
+  records = records.slice(0, 20);
+
+  if (!records.some(r => r.nom === nom)) return;
+
+  diffuser(null, { t: 'records', records });
+
+  fs.mkdir(path.dirname(FICHIER_RECORDS), { recursive: true }, () =>
+    fs.writeFile(FICHIER_RECORDS, JSON.stringify(records, null, 1), () => {})
+  );
+
+  sauvegarderGitHub('jeux/kart/records.json', records, 'Sauvegarder les meilleurs tours');
+}
 
 function lireTrame(b) {
   if (b.length < 2) return null;
@@ -572,4 +600,8 @@ function diffuser(sauf, msg) {
   for (const [i, j] of joueurs) if (i !== sauf && !j.socket.destroyed) j.socket.write(trame);
 }
 
-serveur.listen(PORT, '0.0.0.0', () => console.log(`Kart Renaudière : http://localhost:${PORT}/`));
+chargerDonneesGitHub().finally(() => {
+  serveur.listen(PORT, '0.0.0.0', () => {
+    console.log(`Kart Renaudière : http://localhost:${PORT}/`);
+  });
+});
