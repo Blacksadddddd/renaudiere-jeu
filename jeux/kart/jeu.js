@@ -170,6 +170,7 @@ if (points && reseau.connecte) {
   console.log('FANTOME NON ENVOYÉ : connexion absente');
   fantome.recevoir({ nom: reseau.nom || 'Vous', vehicule: reseau.vehicule, temps, points });
 }
+};
 // Bataille de cœurs, mistigri, policiers/voleurs (jeuxfamille.js) et abeille spectatrice (spectateur.js)
 const bataille = new Bataille(kart), loupJeu = new Loup(kart, reseau), rougeMistigri = clignotantRouge();
 const policeJeu = new Police(kart, reseau), lesGyrophares = gyrophares(scene), couronneChampion = couronne(scene);
