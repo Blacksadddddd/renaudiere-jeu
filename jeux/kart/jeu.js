@@ -157,9 +157,19 @@ circuit.surTour = t => {
   const temps = Math.round(t * 1000) / 1000;
   reseau.envoyer({ t: 'tour', temps });
   const points = fantome.tourFini(t);
-  if (points && reseau.connecte) reseau.envoyer({ t: 'fantome', temps, points });
-  else if (points) fantome.recevoir({ nom: reseau.nom || 'Vous', vehicule: reseau.vehicule, temps, points });   // hors ligne : gardé ici
-};
+console.log('ENVOI FANTOME :', {
+  points: points?.length ?? 0,
+  connecte: reseau.connecte,
+  temps
+});
+
+if (points && reseau.connecte) {
+  console.log('ENVOI AU SERVEUR');
+  reseau.envoyer({ t: 'fantome', temps, points });
+} else if (points) {
+  console.log('FANTOME NON ENVOYÉ : connexion absente');
+  fantome.recevoir({ nom: reseau.nom || 'Vous', vehicule: reseau.vehicule, temps, points });
+}
 // Bataille de cœurs, mistigri, policiers/voleurs (jeuxfamille.js) et abeille spectatrice (spectateur.js)
 const bataille = new Bataille(kart), loupJeu = new Loup(kart, reseau), rougeMistigri = clignotantRouge();
 const policeJeu = new Police(kart, reseau), lesGyrophares = gyrophares(scene), couronneChampion = couronne(scene);
