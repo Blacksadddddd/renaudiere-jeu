@@ -142,6 +142,16 @@ serveur.on('upgrade', (req, socket) => {
       if (trame.code === 9) { socket.write(trame_(10, trame.donnees)); continue; } // ping -> pong
       if (trame.code !== 1) continue;
       let msg; try { msg = JSON.parse(trame.donnees.toString('utf8')); } catch { continue; }
+      if (msg.t === 'fantome') {
+  console.log('DIAGNOSTIC FANTOME :', {
+    temps: msg.temps,
+    tempsMinimum: TEMPS_MIN,
+    tempsValide: Number.isFinite(msg.temps) && msg.temps >= TEMPS_MIN,
+    nombrePoints: msg.points?.length,
+    pointsValides: Array.isArray(msg.points) && msg.points.every(p => Array.isArray(p) && p.length === 8 && p.every(Number.isFinite)),
+    fantomeActuel: fantome?.temps ?? null
+  });
+}
       if (msg.t === 'etat' && Array.isArray(msg.e)) {
         joueur.dernierEtat = msg.e;
         // s : heure d'envoi (horloge du joueur), pour que les autres l'affichent au bon rythme (reseau.js)
