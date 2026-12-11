@@ -142,6 +142,7 @@ serveur.on('upgrade', (req, socket) => {
       if (trame.code === 9) { socket.write(trame_(10, trame.donnees)); continue; } // ping -> pong
       if (trame.code !== 1) continue;
       let msg; try { msg = JSON.parse(trame.donnees.toString('utf8')); } catch { continue; }
+      if (msg.t !== 'etat') console.log('MESSAGE CLIENT REÇU :', msg.t);
       if (msg.t === 'fantome') {
   console.log('DIAGNOSTIC FANTOME :', {
     temps: msg.temps,
