@@ -54,7 +54,25 @@ export class Reseau {
       setTimeout(() => this.connecter(), 2000); // on retente tant que la page est ouverte
     };
   }
-  envoyer(msg) { if (this.ws.readyState === 1) this.ws.send(JSON.stringify(msg)); }
+  envoyer(msg) {
+  if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
+    console.warn('ENVOI IMPOSSIBLE :', msg.t, this.ws?.readyState);
+    return false;
+  }
+
+  const donnees = JSON.stringify(msg);
+
+  try {
+    this.ws.send(donnees);
+    if (msg.t === 'fantome') {
+      console.log('FANTOME TRANSMIS PAR WEBSOCKET :', donnees.length, 'octets');
+    }
+    return true;
+  } catch (e) {
+    console.error('ERREUR ENVOI WEBSOCKET :', e);
+    return false;
+  }
+}
 
   recevoir(m) {
     if (m.t === 'bienvenue') {
