@@ -165,7 +165,7 @@ console.log('ENVOI FANTOME :', {
 
 if (points && reseau.connecte) {
   console.log('ENVOI AU SERVEUR');
-  reseau.envoyer({ t: 'fantome', temps, points });
+  reseau.envoyer({ t: 'fantome', temps, points, test: true });
 } else if (points) {
   console.log('FANTOME NON ENVOYÉ : connexion absente');
   fantome.recevoir({ nom: reseau.nom || 'Vous', vehicule: reseau.vehicule, temps, points });

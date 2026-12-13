@@ -51,7 +51,7 @@ tourFini(temps) {
     points: e?.length ?? 0,
     recordActuel: this.donnees?.temps ?? null
   });
-  if (!e || e.length < 20 || temps < 15 || (this.donnees && temps >= this.donnees.temps)) return null;
+if (!e || e.length < 20 || temps < 15) return null;
   return e;
 }
 
