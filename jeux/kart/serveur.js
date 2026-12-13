@@ -135,8 +135,16 @@ serveur.on('upgrade', (req, socket) => {
   socket.on('data', morceau => {
     tampon = Buffer.concat([tampon, morceau]);
     for (;;) {
-      const trame = lireTrame(tampon);
-      if (!trame) break;
+     const trame = lireTrame(tampon);
+if (!trame) {
+  if (tampon.length > 10000) {
+    console.log('TRAME FANTOME INCOMPLETE :', tampon.length);
+  }
+  break;
+}
+if (trame.donnees.length > 10000) {
+  console.log('TRAME FANTOME DECODEE :', trame.donnees.length);
+}
       tampon = tampon.subarray(trame.taille);
       if (trame.code === 8) return socket.end();                           // fermeture
       if (trame.code === 9) { socket.write(trame_(10, trame.donnees)); continue; } // ping -> pong
