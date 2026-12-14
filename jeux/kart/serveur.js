@@ -132,6 +132,7 @@ serveur.on('upgrade', (req, socket) => {
   console.log(`+ joueur ${id} (${joueurs.size} en ligne)`);
 
   let tampon = Buffer.alloc(0);
+  let fragmento = null;
   socket.on('data', morceau => {
     tampon = Buffer.concat([tampon, morceau]);
     for (;;) {
@@ -148,8 +149,31 @@ if (trame.donnees.length > 10000) {
       tampon = tampon.subarray(trame.taille);
       if (trame.code === 8) return socket.end();                           // fermeture
       if (trame.code === 9) { socket.write(trame_(10, trame.donnees)); continue; } // ping -> pong
-      if (trame.code !== 1) continue;
-      let msg; try { msg = JSON.parse(trame.donnees.toString('utf8')); } catch { continue; }
+      let donnees;
+
+if (trame.code === 1) {
+  if (trame.fin) {
+    donnees = trame.donnees;
+  } else {
+    fragmento = Buffer.from(trame.donnees);
+    continue;
+  }
+} else if (trame.code === 0) {
+  if (!fragmento) continue;
+  fragmento = Buffer.concat([fragmento, trame.donnees]);
+  if (!trame.fin) continue;
+  donnees = fragmento;
+  fragmento = null;
+} else {
+  continue;
+}
+
+let msg;
+try {
+  msg = JSON.parse(donnees.toString('utf8'));
+} catch {
+  continue;
+}
       if (msg.t !== 'etat') console.log('MESSAGE CLIENT REÇU :', msg.t);
       if (msg.t === 'fantome') {
   console.log('DIAGNOSTIC FANTOME :', {
@@ -604,7 +628,7 @@ function lireTrame(b) {
   if (b.length < pos + long) return null;
   const donnees = Buffer.from(b.subarray(pos, pos + long));
   if (cleMasque) for (let i = 0; i < donnees.length; i++) donnees[i] ^= cleMasque[i & 3];
-  return { code, donnees, taille: pos + long };
+  return { code, fin: !!(b[0] & 0x80), donnees, taille: pos + long };
 }
 function trame_(code, donnees) {
   const n = donnees.length;
