@@ -46,12 +46,7 @@ export class Fantome {
   // Tour complet (appelé avant la remise à zéro du chrono) : les points à envoyer s'il bat le fantôme, sinon null
 tourFini(temps) {
   const e = this.enreg;
-  console.log('FIN TOUR FANTOME :', {
-    temps,
-    points: e?.length ?? 0,
-    recordActuel: this.donnees?.temps ?? null
-  });
-if (!e || e.length < 20 || temps < 15) return null;
+  if (!e || e.length < 20 || temps < 15 || (this.donnees && temps >= this.donnees.temps)) return null;
   return e;
 }
 
