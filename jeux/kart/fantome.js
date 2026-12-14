@@ -43,12 +43,12 @@ export class Fantome {
     this.enreg.push([r(t), r(p.x), r(p.y), r(p.z), r(q.x, 1000), r(q.y, 1000), r(q.z, 1000), r(q.w, 1000)]);
   }
 
-  // Tour complet (appelé avant la remise à zéro du chrono) : les points à envoyer s'il bat le fantôme, sinon null
-tourFini(temps) {
-  const e = this.enreg;
-  if (!e || e.length < 20 || temps < 15 || (this.donnees && temps >= this.donnees.temps)) return null;
-  return e;
-}
+    // Envoie tout tour valide pour initialiser le fantôme sur le serveur
+  tourFini(temps) {
+    const e = this.enreg;
+    if (!e || e.length < 20 || temps < 15) return null;
+    return e;
+  }
 
   // À chaque image : place le fantôme au même instant du tour que nous
   afficher(circuit) {
