@@ -178,6 +178,7 @@ try {
       if (msg.t === 'fantome') {
   console.log('DIAGNOSTIC FANTOME :', {
     temps: msg.temps,
+    test: msg.test,
     tempsMinimum: TEMPS_MIN,
     tempsValide: Number.isFinite(msg.temps) && msg.temps >= TEMPS_MIN,
     nombrePoints: msg.points?.length,
