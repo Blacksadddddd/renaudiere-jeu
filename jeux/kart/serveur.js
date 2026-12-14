@@ -219,7 +219,7 @@ try {
         && Date.now() >= police.depart) capturerVoleur(id, msg.a);
       // Fantôme du meilleur tour : la trajectoire du record, gardée dans prive/
 
-      else if (msg.t === 'fantome' && !msg.test && Number.isFinite(msg.temps) && msg.temps >= TEMPS_MIN && Array.isArray(msg.points)
+      else if (msg.t === 'fantome' && Number.isFinite(msg.temps) && msg.temps >= TEMPS_MIN && Array.isArray(msg.points)
         && msg.points.length > 10 && msg.points.length < 6000 && msg.points.every(p => Array.isArray(p) && p.length === 8 && p.every(Number.isFinite))
         && (!fantome || msg.temps < fantome.temps)) {
         console.log('Message fantôme reçu du joueur', joueur.nom);
